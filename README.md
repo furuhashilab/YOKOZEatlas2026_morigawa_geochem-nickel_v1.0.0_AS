@@ -36,6 +36,16 @@ MORIGAWAでは「大地の健康診断」という体験会が開かれていま
 
 ## 提出データセット
 
+### RAWデータ（加工していない元データ）
+
+| ファイル | 中身 | 入手元 |
+|---|---|---|
+| **[data/raw/kanto.csv](data/raw/kanto.csv)** | **主データ。関東1,457試料、53元素** | [産総研「関東の地球化学図」](https://gbank.gsj.jp/geochemmap/kanto/kantodata.html)（[CSV](https://gbank.gsj.jp/geochemmap/kanto/data/kanto.csv)） |
+| [data/raw/yokozegawa_osm.geojson](data/raw/yokozegawa_osm.geojson) | 横瀬川の線 | [OpenStreetMap](https://www.openstreetmap.org/copyright) |
+| [data/raw/YOKOZEriverWatershed.geojson](data/raw/YOKOZEriverWatershed.geojson) | 横瀬川の流域界 | [YOKOZE Atlas 2026](https://github.com/furuhashilab/YOKOZEatlas2026) |
+
+### 変換したデータ
+
 **横瀬川の6試料 × 主要4元素（ニッケル、クロム、マグネシウム、亜鉛）**
 
 同じデータを、4つの形式で用意しました。
