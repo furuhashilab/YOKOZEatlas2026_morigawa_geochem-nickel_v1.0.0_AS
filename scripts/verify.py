@@ -33,6 +33,7 @@ for e, want in (("Ni", (3.04, 3.27)), ("Cr", (2.25, 4.03))):  # どれか1試料
     one = [st.median(v[:i] + v[i + 1:]) / m for i in range(6)]
     checks.append((f"{e} 1試料を除いた倍率の幅", (round(min(one), 2), round(max(one), 2)), want))
 checks.append(("6試料を除いた関東と比べた倍率", round(med / st.median(v for k, v in ni.items() if k not in six), 2), 3.17))
+checks.append(("関東の中央値より高い試料の数（Cr, Mg, Co, Zn, Cd, Pb, Cu）", [above[e] for e in ("Cr", "Mg", "Co", "Zn", "Cd", "Pb", "Cu")], [6, 6, 4, 0, 0, 1, 4]))
 bad = 0
 for label, got, want in checks:
     ok = got == want; bad += not ok
