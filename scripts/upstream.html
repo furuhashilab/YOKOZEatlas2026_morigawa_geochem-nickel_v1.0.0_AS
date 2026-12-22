@@ -1,0 +1,40 @@
+<!doctype html><meta charset="utf-8"><title>上流の範囲と石を調べる</title>
+<body style="font:14px sans-serif"><h1>上流の範囲と石を調べる</h1>
+<p>地理院の標高タイル（dem_png）から、各試料に水が流れ込む範囲を計算し、産総研シームレス地質図V2の石の割合を数えます。</p>
+<pre id="o">計算中…</pre><canvas id="c"></canvas>
+<script type="module">
+// 1) 標高を読む 2) くぼ地を埋めながら流れる向きを決める（Priority-Flood） 3) 試料の近くで最も水が集まる点から、上流をたどる
+const Z=13,X0=7260,Y0=3215,NX=4,NY=5,S=256,W=NX*S,H=NY*S,N=W*H,o=document.getElementById('o'),n2=2**Z,log=[];
+const say=t=>{log.push(t);o.textContent=log.join('\n');};
+async function img(u){const r=await fetch(u);if(!r.ok)throw Error(u+' '+r.status);const c=new OffscreenCanvas(S,S),x=c.getContext('2d',{willReadFrequently:true});x.drawImage(await createImageBitmap(await r.blob(),{colorSpaceConversion:'none',premultiplyAlpha:'none'}),0,0);return x.getImageData(0,0,S,S).data;}
+const h=new Float32Array(N),rgb=new Uint32Array(N),px=(lon,lat)=>[Math.floor(((lon+180)/360*n2-X0)*S),Math.floor(((1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)/2*n2-Y0)*S)];
+const ll=(x,y)=>[(X0+x/S)/n2*360-180,Math.atan(Math.sinh(Math.PI*(1-2*(Y0+y/S)/n2)))*180/Math.PI];
+const cell=40075016.7*Math.cos(35.98*Math.PI/180)/n2/S; // 1マスの辺（m）
+try{
+await Promise.all([...Array(NX*NY).keys()].map(async i=>{const tx=i%NX,ty=i/NX|0,[a,g]=await Promise.all([img(`https://cyberjapandata.gsi.go.jp/xyz/dem_png/${Z}/${X0+tx}/${Y0+ty}.png`),img(`https://gbank.gsj.jp/seamless/v2/api/1.2/tiles/${Z}/${Y0+ty}/${X0+tx}.png`)]);
+  for(let y=0;y<S;y++)for(let x=0;x<S;x++){const k=(y*S+x)*4,j=(ty*S+y)*W+tx*S+x,v=a[k]*65536+a[k+1]*256+a[k+2];h[j]=v===8388608?0:(v>8388608?v-16777216:v)*.01;rgb[j]=g[k]<<16|g[k+1]<<8|g[k+2];}}));
+// Priority-Flood
+const heap=[],key=[];const push=(k,i)=>{let c=heap.length;heap.push(i);key.push(k);while(c){const p=c-1>>1;if(key[p]<=key[c])break;[key[p],key[c]]=[key[c],key[p]];[heap[p],heap[c]]=[heap[c],heap[p]];c=p;}},pop=()=>{const r=heap[0],a=heap.pop(),b=key.pop();if(heap.length){heap[0]=a;key[0]=b;let p=0;for(;;){let c=2*p+1;if(c>=heap.length)break;if(c+1<heap.length&&key[c+1]<key[c])c++;if(key[p]<=key[c])break;[key[p],key[c]]=[key[c],key[p]];[heap[p],heap[c]]=[heap[c],heap[p]];p=c;}}return r;};
+const f=Float64Array.from(h),down=new Int32Array(N).fill(-1),seen=new Uint8Array(N),order=[];
+for(let x=0;x<W;x++)for(const y of[0,H-1]){const i=y*W+x;if(!seen[i]){seen[i]=1;push(f[i],i);}}for(let y=0;y<H;y++)for(const x of[0,W-1]){const i=y*W+x;if(!seen[i]){seen[i]=1;push(f[i],i);}}
+while(heap.length){const i=pop(),x=i%W,y=i/W|0;order.push(i);for(let dy=-1;dy<2;dy++)for(let dx=-1;dx<2;dx++){const a=x+dx,b=y+dy;if((!dx&&!dy)||a<0||b<0||a>=W||b>=H)continue;const j=b*W+a;if(seen[j])continue;seen[j]=1;f[j]=Math.max(f[j],f[i]+1e-4);down[j]=i;push(f[j],j);}}
+// 最急勾配の向き（埋めた標高で）
+for(let i=0;i<N;i++){const x=i%W,y=i/W|0;if(!x||!y||x===W-1||y===H-1)continue;let best=0,bj=down[i];for(let dy=-1;dy<2;dy++)for(let dx=-1;dx<2;dx++){if(!dx&&!dy)continue;const j=i+dy*W+dx,s=(f[i]-f[j])/Math.hypot(dx,dy);if(s>best){best=s;bj=j;}}down[i]=bj;}
+const acc=new Int32Array(N).fill(1),ord=[...order.keys()].map(k=>order[k]).sort((a,b)=>f[b]-f[a]);for(const i of ord)if(down[i]>=0)acc[down[i]]+=acc[i];
+const ROCK=[['変成玄武岩',0,113,0],['泥質片岩',66,140,214],['紫（超苦鉄質岩か）',60,0,160],['礫岩・海成層',255,207,139],['混在岩(J1)',124,138,135],['混在岩(J3)',139,148,143],['チャート',238,152,0],['玄武岩(付加体)',0,180,0],['石灰岩か',0,144,238],['段丘',200,255,170],['段丘(古)',220,255,100],['海成層(砂泥)',215,238,215],['沖積層',230,245,255]];
+const rock=c=>{const r=c>>16,g=c>>8&255,b=c&255;if(r+g+b<70&&g<60)return'線・文字';let m=1e9,n='';for(const q of ROCK){const d=(r-q[1])**2+(g-q[2])**2+(b-q[3])**2;if(d<m){m=d;n=q[0];}}return m>2500?'その他 '+[r,g,b]:n;};
+const kids=()=>{const a=new Int32Array(N+1);for(let i=0;i<N;i++)if(down[i]>=0)a[down[i]+1]++;for(let i=0;i<N;i++)a[i+1]+=a[i];const p=a.slice(),l=new Int32Array(N);for(let i=0;i<N;i++)if(down[i]>=0)l[p[down[i]]++]=i;return[a,l];},[ks,kl]=kids();
+const up=i=>{const m=new Uint8Array(N),st=[i];m[i]=1;while(st.length){const c=st.pop();for(let k=ks[c];k<ks[c+1];k++)if(!m[kl[k]]){m[kl[k]]=1;st.push(kl[k]);}}return m;};
+const P={'4613027':[139.11039,35.9843],'4613028':[139.11001,35.98059],'4613029':[139.11316,35.97548],'5101002':[139.11031,36.02072],'4613023':[139.12238,35.94851],'4613030':[139.16452,35.96677]};
+const masks={};
+for(const[no,c]of Object.entries(P)){const[x,y]=px(...c);let last=-1;
+  for(const R of[50,100,150,250]){const r=Math.ceil(R/cell);let b=-1;for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++)if(Math.hypot(dx,dy)*cell<=R){const j=(y+dy)*W+x+dx;if(b<0||acc[j]>acc[b])b=j;}
+    if(b===last)continue;last=b;const m=up(b),q={};let n=0;for(let i=0;i<N;i++)if(m[i]){n++;const k=rock(rgb[i]);q[k]=(q[k]||0)+1;}
+    const g=ll(b%W+.5,(b/W|0)+.5);masks[no+'_'+R]=m;say(`${no} ${R}m以内 → 出口 ${g.map(v=>v.toFixed(5))} 標高${h[b].toFixed(0)}m 面積 ${(n*cell*cell/1e6).toFixed(2)}km2 | `+Object.entries(q).sort((a,b)=>b[1]-a[1]).slice(0,9).map(([k,v])=>k+' '+(v/n*100).toFixed(1)+'%').join('、'));}}
+const cv=document.getElementById('c');cv.width=W;cv.height=H;const x=cv.getContext('2d'),im=x.createImageData(W,H),show=new URLSearchParams(location.search).get('m')||'4613027_50';
+for(let i=0;i<N;i++){const s=1+Math.max(-.5,Math.min(.5,(h[i]-h[Math.max(0,i-W-1)])*.03)),m=masks[show]?.[i]?1:.45;im.data.set([(rgb[i]>>16)*s*m,(rgb[i]>>8&255)*s*m,(rgb[i]&255)*s*m,255],i*4);if(acc[i]*cell*cell>4e5)im.data.set([255,255,255,255],i*4);}
+x.putImageData(im,0,0);x.font='bold 20px sans-serif';for(const[no,c]of Object.entries(P)){const[a,b]=px(...c);x.fillStyle='red';x.beginPath();x.arc(a,b,6,0,7);x.fill();x.fillText(no,a+9,b+7);}
+// 範囲の輪郭（行ごとの左右端ではなく、マスク本体を1/2に間引いた行ごとの区間で出力）
+const M=masks[show];if(M){const runs=[];for(let y=0;y<H;y+=2){let s=-1;for(let a=0;a<=W;a+=2){const v=a<W&&M[y*W+a];if(v&&s<0)s=a;if(!v&&s>=0){runs.push([y/2,s/2,a/2]);s=-1;}}}say('RUNS '+show+' '+runs.map(r=>r.join(',')).join(';'));}
+say('完了');}catch(e){say('エラー '+e.message);}
+</script>
