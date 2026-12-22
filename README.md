@@ -6,7 +6,6 @@
 
 📖 [ブログ記事](docs/blog.md)
 
-![グラフィックレコーディング](docs/images/graphic-recording.png)
 
 12月 YOKOZE Atlas ハッカソン by MORIGAWA の作品です。
 
@@ -184,3 +183,5 @@ docs/talk.md               発表の原稿
 産総研やMORIGAWAが作成したものではありません。
 
 集計、地図の制作、文章の作成に、生成AI（Claude）を使いました。
+
+![グラフィックレコーディング](docs/images/graphic-recording.png)
