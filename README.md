@@ -2,7 +2,7 @@
 
 **横瀬川の川底の砂は、ニッケルが関東の約3倍でした。でも、高いことと汚染は別です。だから「言えないこと」も一緒に載せた地図です。**
 
-👉 **[地図を開く](https://furuhashilab.github.io/YOKOZEatlas2026_morigawa_geochem-nickel_v1.0.0_AS/)**
+👉 **[地図を開く](https://furuhashilab.github.io/YOKOZEatlas2026_morigawa_geochem-nickel_v1.0.0_AS/)**（「▶ 1分で見る」を押すと、5つの場面で説明します）
 
 ![グラフィックレコーディング](docs/images/graphic-recording.png)
 
