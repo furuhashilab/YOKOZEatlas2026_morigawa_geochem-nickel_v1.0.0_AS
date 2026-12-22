@@ -46,23 +46,31 @@
 
 そのため、この地図の「高い」「低い」は、関東のほかの試料と比べた結果です。基準を超えた、下回ったという意味ではなく、このデータから汚染とも安全とも判断できません。
 
-## 理由は「未判定」
+## なぜ、1か所だけ飛び抜けて高いのか
 
-岩や地層の影響が有力ですが、上流の岩はまだ確かめていません。亜鉛を伴わずにニッケルだけが増える、別の原因がある可能性も残っています。そのため、理由は「未判定」としました。
+6試料のうち1つは、ニッケルが関東の18.4倍、クロムが17.2倍もありました。約1 km離れた試料とは、ニッケルが9倍近く違います。発表で「この理由を予測できるといい」と言われ、地質図を重ねてみました。
 
-試料は6つと少なく、採取されたのは2011年12月から2014年3月です。流域全体や、現在の値を示すものではありません。
+まず分かったのは、この試料が小さな沢の砂らしいことです。水が集まる範囲は約0.25 km²で、その約6割が変成玄武岩という石でした。すぐ隣の試料は横瀬川の本流にあり、約40 km²から水が集まるため、いろいろな石の砂で薄まると考えられます。
 
-地図には、測定値だけでなく、こうした「まだ分からないこと」も載せています。
+ただ、玄武岩だけでは説明がつきません。海底の玄武岩に含まれるクロムは平均254 mg/kg［6］ですが、この砂には1103 mg/kgもあったからです。
+
+そこで考えたのが、蛇紋岩です。ニッケルとクロムを多く含む石で、約15 km東の毛呂山町では、変成玄武岩の中に厚さ数mの蛇紋岩が点在しています［7］。その近くの川砂も、ニッケルとクロムが高く、2つの比も横瀬の試料とよく似ていました。
+
+地質図にのらないほど小さな蛇紋岩が、この沢の上流にも隠れている。これが私の予測です。
+
+まだ予測なので、外れているかもしれません。上流の範囲に、地質図では蛇紋岩が描かれていません。クロムを含む重い鉱物が、砂に集まっただけの可能性もあります。沢の石を見れば、答え合わせができます。
+
+なお、試料は6つと少なく、採取されたのは2011年12月から2014年3月です。流域全体や、現在の値を示すものではありません。
 
 ## 作ってみて
 
 ニッケルが高くても、汚染とは限りません。私には当たり前に思えましたが、数字だけの地図では、それは伝わらないと気づきました。
 
-今後は、地質図を担当する人の作品と重ねて、上流の岩を確かめたいと考えています。MORIGAWAの土も測り、川底の砂と比べられれば、「大地の健康診断」にもつながるはずです。
+今後は、沢の石を見て、予測の答え合わせをしたいと考えています。MORIGAWAの土も測り、川底の砂と比べられれば、「大地の健康診断」にもつながるはずです。
 
 ---
 
-**出典：** 産総研地質調査総合センター「[関東の地球化学図](https://gbank.gsj.jp/geochemmap/kanto/kantodata.html)」を加工して作成／川の線：[© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)（ODbL）／流域界：YOKOZE Atlas 2026（CC0）／背景地図と地形：国土地理院「[地理院タイル](https://maps.gsi.go.jp/development/ichiran.html)」を加工
+**出典：** 産総研地質調査総合センター「[関東の地球化学図](https://gbank.gsj.jp/geochemmap/kanto/kantodata.html)」を加工して作成／川の線：[© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)（ODbL）／流域界：YOKOZE Atlas 2026（CC0）／背景地図と地形：国土地理院「[地理院タイル](https://maps.gsi.go.jp/development/ichiran.html)」を加工／地質図：産総研「[20万分の1日本シームレス地質図V2](https://gbank.gsj.jp/seamless/)」を加工
 
 **引用した文献**（［1］〜［4］は要旨で確認）
 
@@ -71,6 +79,8 @@
 - ［3］[Laterza & Franceschini（2013）Influence of ophiolitic rocks on the spatial distribution of chromium and nickel in stream sediments of the Cecina River basin (Tuscany, Italy). *Ofioliti*](https://doi.org/10.4454/ofioliti.v38i1.416)
 - ［4］[Ohta et al.（2005）Influence of surface geology and mineral deposits on the spatial distributions of elemental concentrations in the stream sediments of Hokkaido, Japan. *Journal of Geochemical Exploration*](https://doi.org/10.1016/j.gexplo.2005.04.002)
 - ［5］[国土交通省「河川水質調査要領 第Ⅶ章 底質調査」](https://www.mlit.go.jp/river/shishin_guideline/kasen/suishitsu/youryou_ref7.pdf)
+- ［6］[Gale et al.（2013）The mean composition of ocean ridge basalts. *Geochemistry, Geophysics, Geosystems*](https://doi.org/10.1029/2012GC004334)
+- ［7］[原・久田（2021）関東山地東縁部に分布する蛇紋岩のクロムスピネル化学組成. 地質調査研究報告 72(5)](https://www.gsj.jp/data/bulletin/72_05_03.pdf)
 
 **そのほかの参考：** [モリジェネ「横瀬町MORIGAWA『大地の健康診断』体験会」](https://mori-gene.jp/morigawa-cfg/)／[今井・岡井（2017）GSJ地質ニュース 6(2)](https://www.gsj.jp/data/gcn/gsj_cn_vol6.no2_p62-72.pdf)
 

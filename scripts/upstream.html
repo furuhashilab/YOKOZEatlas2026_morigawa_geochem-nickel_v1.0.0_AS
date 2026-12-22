@@ -21,7 +21,7 @@ while(heap.length){const i=pop(),x=i%W,y=i/W|0;order.push(i);for(let dy=-1;dy<2;
 // 最急勾配の向き（埋めた標高で）
 for(let i=0;i<N;i++){const x=i%W,y=i/W|0;if(!x||!y||x===W-1||y===H-1)continue;let best=0,bj=down[i];for(let dy=-1;dy<2;dy++)for(let dx=-1;dx<2;dx++){if(!dx&&!dy)continue;const j=i+dy*W+dx,s=(f[i]-f[j])/Math.hypot(dx,dy);if(s>best){best=s;bj=j;}}down[i]=bj;}
 const acc=new Int32Array(N).fill(1),ord=[...order.keys()].map(k=>order[k]).sort((a,b)=>f[b]-f[a]);for(const i of ord)if(down[i]>=0)acc[down[i]]+=acc[i];
-const ROCK=[['変成玄武岩',0,113,0],['泥質片岩',66,140,214],['紫（超苦鉄質岩か）',60,0,160],['礫岩・海成層',255,207,139],['混在岩(J1)',124,138,135],['混在岩(J3)',139,148,143],['チャート',238,152,0],['玄武岩(付加体)',0,180,0],['石灰岩か',0,144,238],['段丘',200,255,170],['段丘(古)',220,255,100],['海成層(砂泥)',215,238,215],['沖積層',230,245,255]];
+const ROCK=[['変成玄武岩',0,113,0],['泥質片岩',66,140,214],['蛇紋岩',60,0,160],['礫岩・海成層',255,207,139],['混在岩(J1)',124,138,135],['混在岩(J3)',139,148,143],['チャート',238,152,0],['玄武岩(付加体)',0,180,0],['石灰岩か',0,144,238],['段丘',200,255,170],['段丘(古)',220,255,100],['海成層(砂泥)',215,238,215],['沖積層',230,245,255]];
 const rock=c=>{const r=c>>16,g=c>>8&255,b=c&255;if(r+g+b<70&&g<60)return'線・文字';let m=1e9,n='';for(const q of ROCK){const d=(r-q[1])**2+(g-q[2])**2+(b-q[3])**2;if(d<m){m=d;n=q[0];}}return m>2500?'その他 '+[r,g,b]:n;};
 const kids=()=>{const a=new Int32Array(N+1);for(let i=0;i<N;i++)if(down[i]>=0)a[down[i]+1]++;for(let i=0;i<N;i++)a[i+1]+=a[i];const p=a.slice(),l=new Int32Array(N);for(let i=0;i<N;i++)if(down[i]>=0)l[p[down[i]]++]=i;return[a,l];},[ks,kl]=kids();
 const up=i=>{const m=new Uint8Array(N),st=[i];m[i]=1;while(st.length){const c=st.pop();for(let k=ks[c];k<ks[c+1];k++)if(!m[kl[k]]){m[kl[k]]=1;st.push(kl[k]);}}return m;};

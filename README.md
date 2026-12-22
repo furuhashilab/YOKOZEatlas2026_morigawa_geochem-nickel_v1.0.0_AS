@@ -2,7 +2,7 @@
 
 横瀬川の川底の砂を調べたら、ニッケルが関東の約3倍でした。街の影響なのか、上流の石や地層なのかを、ほかの元素と比べて考えた地図です。
 
-👉 **[地図を開く](https://furuhashilab.github.io/YOKOZEatlas2026_morigawa_geochem-nickel_v1.0.0_AS/)**（「▶ 1分で見る」で、6つの場面を順に見られます）
+👉 **[地図を開く](https://furuhashilab.github.io/YOKOZEatlas2026_morigawa_geochem-nickel_v1.0.0_AS/)**（「▶ 1分で見る」で、7つの場面を順に見られます）
 
 📖 [ブログ記事](docs/blog.md)
 
@@ -19,6 +19,7 @@ MORIGAWAでは「大地の健康診断」という体験会が開かれていま
 
 - **ニッケルが、関東の約3倍。** 中央値は、関東が25.4 mg/kg、横瀬川の6試料が80.4 mg/kg（[元データ](#比べた値の元データ)）
 - **高いのは、横瀬だけではない。** 20 km以内の58試料のうち、53が関東の中央値より高い
+- **飛び抜けて高い1か所の理由は、「小さな蛇紋岩が隠れている」と予測。** [くわしく](#なぜ1か所だけ飛び抜けて高い)
 
 ### 比べた値の元データ
 
@@ -61,7 +62,7 @@ MORIGAWAでは「大地の健康診断」という体験会が開かれていま
 
 ### 使ったデータ
 
-使ったデータは4つです。
+使ったデータは5つです。
 
 | | データ | 役割 | ファイル |
 |---|---|---|---|
@@ -69,8 +70,9 @@ MORIGAWAでは「大地の健康診断」という体験会が開かれていま
 | 2 | [OpenStreetMap](https://www.openstreetmap.org/copyright) | 横瀬川の線 | [yokozegawa_osm.geojson](data/raw/yokozegawa_osm.geojson) |
 | 3 | [YOKOZE Atlas 2026](https://github.com/furuhashilab/YOKOZEatlas2026) | 横瀬川の流域界 | [YOKOZEriverWatershed.geojson](data/raw/YOKOZEriverWatershed.geojson) |
 | 4 | 国土地理院「[地理院タイル](https://maps.gsi.go.jp/development/ichiran.html)」 | 背景地図と立体の地形 | ファイルなし（表示するときに読み込む） |
+| 5 | 産総研「[20万分の1日本シームレス地質図V2](https://gbank.gsj.jp/seamless/)」 | 上流の石を調べる | 結果：[upstream-geology.csv](data/processed/YOKOZEatlas2026_morigawa_upstream-geology_v1.0.0_AS.csv)、[upstream-4613027.geojson](data/processed/YOKOZEatlas2026_morigawa_upstream-4613027_v1.0.0_AS.geojson) |
 
-この4つから作ったデータは、次のとおりです。主な成果は、横瀬川の6試料をまとめた `geochem-basin` です。
+この5つから作ったデータは、次のとおりです。主な成果は、横瀬川の6試料をまとめた `geochem-basin` です。
 
 | 種類 | ファイル | 中身 |
 |---|---|---|
@@ -90,7 +92,19 @@ MORIGAWAでは「大地の健康診断」という体験会が開かれていま
 | 街の影響 | ニッケル、クロムと一緒に、亜鉛も高い［9］ | 亜鉛は、6つとも関東の中央値より**低い** |
 | 上流の石や地層 | ニッケル、クロム、マグネシウムが高い［2］［10］ | クロムもマグネシウムも、6つとも関東の中央値より**高い** |
 
-街よりも、石や地層のほうがデータと合います。ただし、上流の石はまだ見ていないため、理由は**「未判定」**です。
+街よりも、石や地層のほうがデータと合います。
+
+## なぜ1か所だけ飛び抜けて高い？
+
+試料4613027は、ニッケルが関東の18.4倍、クロムが17.2倍でした。地質図を重ねて、理由を予測しました。
+
+1. **小さな沢だから、薄まらない。** 水が集まる範囲は約0.25 km²で、その約6割が変成玄武岩です。約400 m離れた4613028は横瀬川の本流で、約40 km²から水が集まり、変成玄武岩は約7%です。いろいろな石の砂で薄まると考えられます。
+2. **でも、玄武岩だけでは高すぎる。** 海底の玄武岩の平均は、クロム254、ニッケル93 mg/kgです［12］。4613027はクロム1103、ニッケル469 mg/kgで、4〜5倍あります。
+3. **予測：地質図にのらない小さな蛇紋岩がある。** 蛇紋岩は、ニッケルとクロムを多く含む石です。約15 km東の毛呂山町では、変成玄武岩の中に、厚さ数m〜10 mほどの蛇紋岩が点在しています［13］。その近くの試料（4614018、4614027、4614028）もニッケルが251〜299 mg/kgと高く、クロムとニッケルの比は2.4〜2.5で、4613027の2.35とよく似ています。
+
+これは**予測で、まだ確かめていません**。4613027の上流の範囲には、20万分の1の地質図では蛇紋岩が描かれていません。蛇紋岩のほかに、マグネシウムの多い玄武岩（ピクライト）や、クロムを含む重い鉱物が砂に集まった可能性もあります。沢の石を見れば、答え合わせができます。
+
+水が集まる範囲は、地理院の標高データから計算しました（[計算に使ったページ](scripts/upstream.html)）。試料の位置から250 m以内の別の沢で採られていた場合は0.99 km²になり、変成玄武岩は約74%です。4613023、4613029、4613030は、どの沢の砂か決めきれませんでした。
 
 ## 注意
 
@@ -100,7 +114,7 @@ MORIGAWAでは「大地の健康診断」という体験会が開かれていま
 
 ## 次にやりたいこと
 
-- 地質図を担当する人の作品と重ねて、上流の石を確かめる
+- 4613027の沢の石を見て、蛇紋岩があるか確かめる（5万分の1地質図でも調べる）
 - 確かめたことを `data/records/` の表に書き足す（地図の表示も変わります）
 
 ---
@@ -111,7 +125,7 @@ MORIGAWAでは「大地の健康診断」という体験会が開かれていま
 
 | 試料 | ニッケル (mg/kg) | 関東の中央値との比 | 1,457試料中の順位 | 理由 |
 |---|---:|---:|---:|---|
-| 4613027 | 468.8 | 18.4倍 | 1位（上位0.1%） | 未判定 |
+| 4613027 | 468.8 | 18.4倍 | 1位（上位0.1%） | 予測あり（未確認） |
 | 4613028 | 146.2 | 5.7倍 | 30位（上位2.1%） | 未判定 |
 | 5101002 | 83.3 | 3.3倍 | 85位（上位5.8%） | 未判定 |
 | 4613023 | 77.4 | 3.0倍 | 98位（上位6.7%） | 未判定 |
@@ -138,7 +152,7 @@ MORIGAWAでは「大地の健康診断」という体験会が開かれていま
 
 最も高い4613027では、Mg、Cr、Co、Ni、Euの5元素が、関東全体で見た外れ値の目安（中央値＋2MAD）より高い値でした。Mgは8.72 %で、目安の8.69 %をわずかに上回るだけです。
 
-秩父の北隣の寄居地域には、超苦鉄質岩があると報告されています［6］。でも、4613027の上流にあるかは確かめていません。地質図はほかの参加者のデータなので、この作品では使っていません。現地調査もしていません。
+秩父の北隣の寄居地域には、超苦鉄質岩があると報告されています［6］。4613027の上流については[予測](#なぜ1か所だけ飛び抜けて高い)まで進めましたが、現地調査はしていません。
 
 ### 近くの試料と比べた結果
 
@@ -215,6 +229,7 @@ scripts/build_4elements.py 提出データセット（4形式）を作る
 scripts/verify.py          数値と言い回しの検証
 docs/blog.md               ブログ原稿
 docs/talk.md               発表の原稿
+scripts/upstream.html      水が集まる範囲と、上流の石の割合を計算する
 ```
 
 ## 参考文献
@@ -230,6 +245,8 @@ docs/talk.md               発表の原稿
 9. Ohta, A., Imai, N., et al. (2011) Regional geochemical mapping in eastern Japan including the nation's capital, Tokyo. *Geochemistry: Exploration, Environment, Analysis*. https://doi.org/10.1144/1467-7873/10-042
 10. Laterza, V., Franceschini, F. (2013) Influence of ophiolitic rocks on the spatial distribution of chromium and nickel in stream sediments of the Cecina River basin (Tuscany, Italy). *Ofioliti*. https://doi.org/10.4454/ofioliti.v38i1.416
 11. モリジェネ「横瀬町MORIGAWA『大地の健康診断』体験会」. https://mori-gene.jp/morigawa-cfg/
+12. Gale, A., Dalton, C. A., et al. (2013) The mean composition of ocean ridge basalts. *Geochemistry, Geophysics, Geosystems* 14, 489–518. https://doi.org/10.1029/2012GC004334 （表2の平均値）
+13. 原英俊・久田健一郎（2021）関東山地東縁部に分布する蛇紋岩のクロムスピネル化学組成．地質調査研究報告 72(5), 447–458. https://www.gsj.jp/data/bulletin/72_05_03.pdf
 
 ［2］［7］［9］［10］は要旨で確認しました。
 
@@ -240,6 +257,7 @@ docs/talk.md               発表の原稿
 | データ | 出典 | 条件 |
 |---|---|---|
 | 地球化学図 | [産総研地質調査総合センター「関東の地球化学図」](https://gbank.gsj.jp/geochemmap/kanto/kantodata.html)を加工して作成 | [利用規約](https://www.gsj.jp/license/license.html)（CC BY 4.0互換） |
+| 地質図 | [産総研地質調査総合センター「20万分の1日本シームレス地質図V2」](https://gbank.gsj.jp/seamless/)を加工して作成 | [利用条件](https://gbank.gsj.jp/seamless/agreement_en.html) |
 | 横瀬川の線 | [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) | ODbL 1.0（`yokozegawa_osm.geojson` と `river-osm` のGeoJSON） |
 | 流域界 | [YOKOZE Atlas 2026](https://github.com/furuhashilab/YOKOZEatlas2026) | CC0 |
 | 背景地図、立体の地形（標高タイルを変換し、高さを1.5倍に強調） | [地理院タイル](https://maps.gsi.go.jp/development/ichiran.html) | 出典を表示して利用 |
