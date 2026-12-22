@@ -34,6 +34,30 @@ for e, want in (("Ni", (3.04, 3.27)), ("Cr", (2.25, 4.03))):  # どれか1試料
     checks.append((f"{e} 1試料を除いた倍率の幅", (round(min(one), 2), round(max(one), 2)), want))
 checks.append(("6試料を除いた関東と比べた倍率", round(med / st.median(v for k, v in ni.items() if k not in six), 2), 3.17))
 checks.append(("関東の中央値より高い試料の数（Cr, Mg, Co, Zn, Cd, Pb, Cu）", [above[e] for e in ("Cr", "Mg", "Co", "Zn", "Cd", "Pb", "Cu")], [6, 6, 4, 0, 0, 1, 4]))
+import math
+
+
+def km(a, b):  # 2点間の距離（球面）
+    (x1, y1), (x2, y2) = [tuple(map(math.radians, p)) for p in (a, b)]
+    return 6371 * 2 * math.asin(math.sqrt(math.sin((y2 - y1) / 2) ** 2 + math.cos(y1) * math.cos(y2) * math.sin((x2 - x1) / 2) ** 2))
+
+
+def high(e):  # 目安1（対数の中央値＋2MAD）より高い試料の場所
+    logs = [math.log10(float(r[e])) for r in rows if float(r[e]) > 0]; m = st.median(logs)
+    cut = m + 2 * 1.4826 * st.median(abs(v - m) for v in logs)
+    return [(float(r["Keido"]), float(r["Ido"])) for r in rows if float(r[e]) > 0 and math.log10(float(r[e])) > cut]
+
+
+yokoze = next((float(r["Keido"]), float(r["Ido"])) for r in rows if r["No"] == "4613027"); tokyo = (139.7671, 35.6812)
+every = [(float(r["Keido"]), float(r["Ido"])) for r in rows]
+for e, name, c, want in (("Ni", "4613027", yokoze, (63, 41)), ("Zn", "東京駅", tokyo, (83, 66)), ("Ni", "東京駅", tokyo, (63, 24)), ("Zn", "4613027", yokoze, (83, 18))):
+    h = high(e); checks.append((f"{e}が特に高い試料の数と、{name}から50km以内の数", (len(h), sum(km(p, c) <= 50 for p in h)), want))
+checks.append(("50km以内の全試料（4613027、東京駅）", (sum(km(p, yokoze) <= 50 for p in every), sum(km(p, tokyo) <= 50 for p in every)), (325, 479)))
+pos = {r["No"]: (float(r["Keido"]), float(r["Ido"])) for r in rows}
+checks.append(("4613027と4613029の距離（km）、ニッケルの比", (round(km(pos["4613027"], pos["4613029"]), 1), round(ni["4613027"] / ni["4613029"], 1)), (1.0, 8.7)))
+near = lambda e, d: [float(r[e]) for r in rows if r["No"] not in six and km(pos[r["No"]], yokoze) <= d]
+checks.append(("近所と比べたニッケルの倍率（10、15、20、30 km以内）", [round(med / st.median(near("Ni", d)), 1) for d in (10, 15, 20, 30)], [2.3, 1.3, 1.4, 1.8]))
+checks.append(("20 km以内の試料数と、関東の中央値より高い数", (len(near("Ni", 20)), sum(v > kanto for v in near("Ni", 20))), (58, 53)))
 bad = 0
 for label, got, want in checks:
     ok = got == want; bad += not ok
