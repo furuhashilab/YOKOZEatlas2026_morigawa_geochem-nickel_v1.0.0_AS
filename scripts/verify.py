@@ -28,6 +28,11 @@ checks += [
     ("関東の中央値の0.5〜2倍に入る元素の数", sum(0.5 <= x <= 2 for x in ratio.values()), 48), ("比が最も高い2元素", sorted(sorted(ratio, key=ratio.get)[-2:]), ["Cr", "Ni"]),
     ("クロムの倍率", round(ratio["Cr"], 2), 3.14), ("最高値を除いたクロムの倍率", round(st.median(sorted(float(r["Cr"]) for r in rows if r["No"] in six)[:-1]) / st.median(float(r["Cr"]) for r in rows), 2), 2.25), ("6試料とも関東の中央値より低い元素", sorted(e for e in elements if above[e] == 0), ["Cd", "Zn"]),
 ]
+for e, want in (("Ni", (3.04, 3.27)), ("Cr", (2.25, 4.03))):  # どれか1試料を除いた倍率の幅
+    v = sorted(float(r[e]) for r in rows if r["No"] in six); m = st.median(float(r[e]) for r in rows)
+    one = [st.median(v[:i] + v[i + 1:]) / m for i in range(6)]
+    checks.append((f"{e} 1試料を除いた倍率の幅", (round(min(one), 2), round(max(one), 2)), want))
+checks.append(("6試料を除いた関東と比べた倍率", round(med / st.median(v for k, v in ni.items() if k not in six), 2), 3.17))
 bad = 0
 for label, got, want in checks:
     ok = got == want; bad += not ok

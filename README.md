@@ -6,20 +6,26 @@
 
 ![グラフィックレコーディング](docs/images/graphic-recording.png)
 
-## 1. 隙間
+## 1. 問題と解決策
 
-産総研は、関東1,457試料の河川堆積物（川底にたまった砂や泥）の分布を公開しています。でも、調べた範囲では、横瀬川の流域で切り出して関東全体と比べたものは見つかりませんでした。そこを作りました。
+産総研は、関東1,457試料の河川堆積物（川底にたまった砂や泥）のデータを公開しています。でも、「大地の健康診断」で横瀬川を読もうとすると、問題が2つあります。
 
-高い数字だけを地図に載せると、理由が分からないまま結論が一人歩きし、地域や農産物への風評になりかねません。そこで6試料を1件ずつ「個別調査記録」にし、分かったことと、まだ確かめていないことを分けて書きました。
+| 見つけた問題 | 解決策 |
+|---|---|
+| **読めない。** 横瀬川の流域が関東の中で高いのか低いのか、そのままでは分からない。調べた範囲では、流域で切り出して比べたものも見つからなかった | 流域の6試料を切り出し、関東全体の中央値との比と、1,457試料中の順位で示す |
+| **誤解される。** 高い数字だけを見せると、理由が分からないまま結論が一人歩きし、地域や農産物への風評になりかねない | 53元素の全体を見せる。6試料を1件ずつ「個別調査記録」にし、まだ確かめていないことと「言えないこと」を数字と同じ画面に置く |
+
+想定した使い手は、「大地の健康診断」で横瀬川のデータを読む人です。聞き取りはしていません。
 
 ## 2. 結果
 
 **6試料のニッケルの中央値は80.4 mg/kgで、関東全体の中央値25.4 mg/kgの3.16倍です。**
 
 - 最高値468.8 mg/kgを除いても、中央値は77.4 mg/kgで3.04倍です。
+- 6試料のうち、どの1つを除いても3.04〜3.27倍です。1試料で決まった結果ではありません。
 - 6試料とも、関東の上位15%以内です。
 
-最高値1つで決まった結果ではありません。
+倍率は、丸める前の値で計算しています（80.379÷25.445＝3.16）。
 
 | 試料 | ニッケル (mg/kg) | 関東の中央値との比 | 1,457試料中の順位 | 理由 |
 |---|---:|---:|---:|---|
@@ -33,7 +39,7 @@
 **ニッケルだけでなく、53元素で見ると：**
 
 - 48元素は、関東の中央値の0.5〜2倍に入ります。
-- 大きく離れているのは、ニッケル（3.16倍）とクロム（3.14倍）です。最高値を除くと、ニッケルは3.04倍でほとんど変わらず、クロムは2.25倍に下がります。1試料に左右されにくいニッケルから、個別調査記録を始めました。残りの3元素はニオブ、タンタル、ルビジウムで、2.0〜2.4倍です。
+- 大きく離れているのは、ニッケル（3.16倍）とクロム（3.14倍）です。1試料を除いて計算し直すと、ニッケルは3.04〜3.27倍でほとんど変わりませんが、クロムはどれを除くかで2.25〜4.03倍と大きく動きます。1試料に左右されにくいニッケルから、個別調査記録を始めました。残りの3元素はニオブ、タンタル、ルビジウムで、2.0〜2.4倍です。
 - 亜鉛とカドミウムは、6試料とも関東の中央値より低い値です。
 
 全元素の一覧は `data/processed/` の `geochem-53elements` のCSVにあります。
@@ -61,7 +67,15 @@
 
 次に確かめるのは、上流の岩石と土地利用です。地質図はほかの参加者のデータなので、この作品では使っていません。岩石は、地質図を担当する人の作品と重ねて確かめます。土地利用は公開データで確かめます。現地調査はしていません。
 
-## 4. 作った意味と使い道
+## 4. 問題は解決したか
+
+| 問題 | 結果 |
+|---|---|
+| 読めない | **解決した。** 横瀬川の流域が関東の中でどの位置にあるか、53元素すべてで分かる |
+| 誤解される | **対策をした。効果は未確認。** 数字と「言えないこと」を同じ画面に置いた。誤解が減るかは、使う人に試してもらっていない |
+| なぜ高いのか | **解決していない。** 上流の岩石と土地利用を確かめる必要がある |
+
+## 5. 作った意味と使い道
 
 高い元素だけを取り出すと、その数字だけが広まります。流域の53元素をまとめて見られれば、目立つ元素も、関東と変わらない元素も、低い元素も、同じ場所で確かめられます。「大地の健康診断」で横瀬川を読むときの、共通の出発点になります。ニッケルは、その最初の1件です。
 
@@ -112,8 +126,8 @@ docs/talk.md               発表の原稿
 ## 参考文献
 
 1. Reimann, C., Filzmoser, P., Garrett, R. G. (2005) Background and threshold: critical comparison of methods of determination. *Science of the Total Environment* 346, 1–16. https://doi.org/10.1016/j.scitotenv.2004.11.023
-2. Ohta, A., Imai, N., et al. (2005) Influence of surface geology and mineral deposits on the spatial distributions of elemental concentrations in the stream sediments of Hokkaido, Japan. https://consensus.app/papers/details/w:c36e5106-70b4-4e71-902a-8ad4d35555d9/
-3. Medeiros Filho, L. C., Salomão, G. N., et al. Spatial distribution, potential sources and geochemical baseline of Fe and potentially toxic elements in stream sediments in Quadrilátero Ferrífero, Brazil. https://consensus.app/papers/details/w:052182e3-0685-4fc5-8ec7-fbfa424b904d/
+2. Ohta, A., Imai, N., et al. (2005) Influence of surface geology and mineral deposits on the spatial distributions of elemental concentrations in the stream sediments of Hokkaido, Japan. *Journal of Geochemical Exploration*. https://doi.org/10.1016/j.gexplo.2005.04.002 ／ https://consensus.app/papers/details/w:c36e5106-70b4-4e71-902a-8ad4d35555d9/
+3. Medeiros Filho, L. C., Salomão, G. N., et al. (2025) Spatial distribution, potential sources and geochemical baseline of Fe and potentially toxic elements in stream sediments in Quadrilátero Ferrífero, Brazil. https://consensus.app/papers/details/w:052182e3-0685-4fc5-8ec7-fbfa424b904d/
 4. 今井登・岡井貴司（2017）関東の地球化学図．GSJ地質ニュース 6(2), 62–72（採取と分析の方法は63〜64ページ）. https://www.gsj.jp/data/gcn/gsj_cn_vol6.no2_p62-72.pdf
 5. 産業技術総合研究所「地球化学図による全国的な有害元素のバックグラウンドと環境汚染評価手法の高度化に関する研究」. https://www.env.go.jp/policy/digest/h16/pdf/mat06.pdf
 6. 牧本博・竹内圭史（1992）寄居地域の地質．地域地質研究報告（5万分の1地質図幅），地質調査所. https://www.gsj.jp/data/50KGM/PDF/GSJ_MAP_G050_08027_1992_D.pdf
