@@ -36,19 +36,20 @@ MORIGAWAでは「大地の健康診断」という体験会が開かれていま
 
 ## 提出データセット
 
-**主データ（申請したもの）：産総研「関東の地球化学図」**
+使ったデータは4つです。
 
-| | ファイル | 中身 |
-|---|---|---|
-| **元データ（RAW）** | [kanto.csv](data/raw/kanto.csv) | 関東1,457試料、53元素。産総研のファイルそのまま |
-| **地図用データ** | [YOKOZEatlas2026_morigawa_geochem-basin_v1.0.0_AS.geojson](data/processed/YOKOZEatlas2026_morigawa_geochem-basin_v1.0.0_AS.geojson) | 横瀬川の流域の6試料、53元素 |
+| | データ | 役割 | ファイル |
+|---|---|---|---|
+| **1** | **産総研「[関東の地球化学図](https://gbank.gsj.jp/geochemmap/kanto/kantodata.html)」** | **主データ（申請したもの）** | [kanto.csv](data/raw/kanto.csv) |
+| 2 | [OpenStreetMap](https://www.openstreetmap.org/copyright) | 横瀬川の線 | [yokozegawa_osm.geojson](data/raw/yokozegawa_osm.geojson) |
+| 3 | [YOKOZE Atlas 2026](https://github.com/furuhashilab/YOKOZEatlas2026) | 横瀬川の流域界 | [YOKOZEriverWatershed.geojson](data/raw/YOKOZEriverWatershed.geojson) |
+| 4 | 国土地理院「[地理院タイル](https://maps.gsi.go.jp/development/ichiran.html)」 | 背景地図と立体の地形 | ファイルなし（表示するときに読み込む） |
 
-補助データと、作ったデータ
+この4つから作ったデータは、次のとおりです。主な成果は、横瀬川の6試料をまとめた `geochem-basin` です。
 
 | 種類 | ファイル | 中身 |
 |---|---|---|
-| RAW | [yokozegawa_osm.geojson](data/raw/yokozegawa_osm.geojson) | 横瀬川の線（OpenStreetMap） |
-| RAW | [YOKOZEriverWatershed.geojson](data/raw/YOKOZEriverWatershed.geojson) | 横瀬川の流域界（YOKOZE Atlas 2026） |
+| **変換後** | [YOKOZEatlas2026_morigawa_geochem-basin_v1.0.0_AS.geojson](data/processed/YOKOZEatlas2026_morigawa_geochem-basin_v1.0.0_AS.geojson) | **横瀬川の流域の6試料、53元素** |
 | 変換後 | [YOKOZEatlas2026_morigawa_geochem-basin_v1.0.0_AS.csv](data/processed/YOKOZEatlas2026_morigawa_geochem-basin_v1.0.0_AS.csv) | 流域の6試料（表で開く用） |
 | 変換後 | [YOKOZEatlas2026_morigawa_geochem-kanto_v1.0.0_AS.geojson](data/processed/YOKOZEatlas2026_morigawa_geochem-kanto_v1.0.0_AS.geojson) | 関東1,457試料の点 |
 | 変換後 | [YOKOZEatlas2026_morigawa_geochem-53elements_v1.0.0_AS.csv](data/processed/YOKOZEatlas2026_morigawa_geochem-53elements_v1.0.0_AS.csv) | 53元素の比較表 |
@@ -56,8 +57,6 @@ MORIGAWAでは「大地の健康診断」という体験会が開かれていま
 | 変換後 | [YOKOZEatlas2026_morigawa_watershed_v1.0.0_AS.geojson](data/processed/YOKOZEatlas2026_morigawa_watershed_v1.0.0_AS.geojson) | 流域界（地図用） |
 | 変換後 | [YOKOZEatlas2026_morigawa_river-osm_v1.0.0_AS.geojson](data/processed/YOKOZEatlas2026_morigawa_river-osm_v1.0.0_AS.geojson) | 横瀬川の線（地図用、ODbL） |
 | 記録 | [YOKOZEatlas2026_morigawa_survey-records_v1.0.0_AS.csv](data/records/YOKOZEatlas2026_morigawa_survey-records_v1.0.0_AS.csv) | 試料ごとの調査記録 |
-
-背景地図と立体の地形は、国土地理院の地理院タイルを表示するときに読み込んでいます（ファイルは入っていません）。
 
 ## どこから来た？
 
