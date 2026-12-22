@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>横瀬川のニッケル｜個別調査記録</title>
+<meta name="description" content="産総研「関東の地球化学図」1,457試料と比べて、横瀬川流域の河川堆積物6試料を個別調査記録にした地図">
+<link href="https://unpkg.com/maplibre-gl@6.21.0/dist/maplibre-gl.css" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#1c2b2a;--sub:#5a6b69;--line:#dbe3e1;--bg:#f3f6f5;--deep:#134e4a;--official:#1f6fb5;--mine:#d95f26;--warn:#7a4a00;--warnbg:#fdf3e0}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%}body{font:16px/1.6 system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg)}
+h1,h2,h3,p{margin:0}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}a{color:var(--deep)}
+:focus-visible{outline:3px solid #4aa39a;outline-offset:2px}
+.app{height:100dvh;display:grid;grid-template:auto minmax(0,1fr)/440px minmax(0,1fr)}
+header{grid-column:1/-1;background:var(--deep);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 18px 10px;display:flex;align-items:baseline;gap:6px 16px;flex-wrap:wrap}
+h1{font-size:20px;line-height:1.3}header p{font-size:13px;opacity:.9}
+.panel{background:#fff;display:flex;flex-direction:column;border-right:1px solid var(--line);min-height:0}
+[role=tablist]{display:flex;border-bottom:1px solid var(--line);flex:none}
+[role=tab]{flex:1;min-height:48px;border:0;background:none;font-weight:600;font-size:15px;color:var(--sub);border-bottom:3px solid transparent;padding:0 4px}
+[role=tab][aria-selected=true]{color:var(--deep);border-color:var(--deep)}
+.body{overflow:auto;padding:16px 18px calc(24px + env(safe-area-inset-bottom));flex:1;overscroll-behavior:contain}
+h2{font-size:18px;line-height:1.4;margin-bottom:4px}h3{font-size:15px;margin:22px 0 6px}.lead{font-size:14px;color:var(--sub);margin-bottom:14px}
+.btn{min-height:44px;border:1px solid #b9c7c4;border-radius:8px;background:#fff;padding:8px 14px;font-weight:600;font-size:15px}.btn:hover{background:var(--bg)}.btn:disabled{opacity:.45;cursor:default}
+.primary{background:var(--deep);color:#fff;border-color:var(--deep);width:100%;min-height:50px;font-size:16px}.primary:hover{background:#0e3d3a}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>.btn{flex:1}
+label,.lab{display:block;font-size:14px;font-weight:600;margin:16px 0 4px}
+input,select,textarea{width:100%;min-height:46px;border:1px solid #aebdba;border-radius:8px;padding:8px 11px;background:#fff;font-size:16px}
+.unit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:8px}.unit.fixed{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.ck{display:flex;gap:9px;align-items:center;font-weight:500;min-height:44px;margin:4px 0}.ck input{width:20px;min-height:20px;height:20px;accent-color:var(--deep);flex:none}
+.cmp{font-size:13.5px;color:var(--sub);margin-top:6px}.cmp b{color:var(--ink)}
+.gauge{position:relative;height:26px;margin:8px 0 2px;border-bottom:1px solid #b9c7c4}.gauge i{position:absolute;bottom:0;height:12px;background:#1f6fb540;border-radius:3px 3px 0 0}.gauge s{position:absolute;bottom:0;width:2px;height:18px;background:var(--official);margin-left:-1px}.gauge u{position:absolute;bottom:2px;width:13px;height:13px;border-radius:50%;background:var(--mine);border:2px solid #fff;box-shadow:0 0 0 1px var(--mine);margin-left:-6px}
+.note{font-size:13.5px;line-height:1.65;background:var(--warnbg);color:var(--warn);padding:10px 12px;border-radius:8px;margin-top:12px}.msg{font-size:14px;margin-top:10px;font-weight:600}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #b9c7c4;border-radius:8px;overflow:hidden;margin:12px 0}.seg button{border:0;border-left:1px solid #b9c7c4;background:#fff;min-height:44px;font-size:14px;font-weight:600;padding:2px}.seg button:first-child{border:0}.seg button[aria-pressed=true]{background:var(--deep);color:#fff}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--sub)}.key i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px}
+svg{display:block;width:100%;height:210px;touch-action:pan-y}svg text{font-size:12px;fill:var(--sub)}.tip{font-size:13.5px;min-height:22px}
+ul.read{padding-left:1.2em;margin:6px 0;font-size:14.5px}ul.read li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:6px 4px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}th{color:var(--sub);font-weight:600}
+.body summary{cursor:pointer;font-weight:600;font-size:14px;min-height:44px;display:flex;align-items:center}.body summary:before{content:"▸";margin-right:6px}.body [open]>summary:before{content:"▾"}
+.rec{border:1px solid var(--line);border-radius:10px;padding:11px 13px;margin-bottom:8px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px}.rec b{font-size:15px}.rec p{font-size:13.5px;color:var(--sub);grid-column:1;overflow-wrap:anywhere}.rec .btn{grid-column:2;grid-row:1/span 3;align-self:center;font-size:13px;padding:6px 10px}
+.src{font-size:13.5px;line-height:1.75}.src p{margin-bottom:10px}
+.map{position:relative;background:#e3ebe5;overflow:hidden}#map{position:absolute;inset:0}
+.tools{position:absolute;z-index:3;left:10px;top:10px;right:62px;display:flex;gap:8px;flex-wrap:wrap;pointer-events:none}.tools>*{pointer-events:auto;width:auto;min-height:44px;font-size:14px;font-weight:600;border:1px solid var(--line);border-radius:9px;background:#fff;padding:6px 11px;box-shadow:0 2px 10px #1c2b2a26;margin:0}
+.state{position:absolute;z-index:3;left:10px;bottom:38px;background:#fff;font-size:12.5px;padding:4px 9px;border-radius:7px;box-shadow:0 2px 10px #1c2b2a26}
+.tag{font-size:12px;font-weight:700;background:#fff;border-radius:6px;padding:2px 7px;box-shadow:0 1px 5px #1c2b2a40;white-space:nowrap;pointer-events:none}.tag.o{color:#165a97}.tag.m{color:var(--deep)}
+.pin{width:26px;height:26px;border-radius:50% 50% 50% 0;background:var(--mine);border:3px solid #fff;box-shadow:0 2px 7px #0007}.pinw{padding:0;pointer-events:none}.pinw .pin{transform:rotate(-45deg)}
+.maplibregl-ctrl-group button{width:42px!important;height:42px!important}.maplibregl-ctrl-top-right .maplibregl-ctrl{margin:10px 10px 0 0}.maplibregl-popup-content{font:14px/1.6 system-ui,"Hiragino Sans",sans-serif;padding:12px 32px 12px 14px;border-radius:10px}.maplibregl-ctrl-attrib{font-size:11px}
+.maperr{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:60px 20px;font-size:14px}
+@media(max-width:820px){.app{grid-template:auto 36dvh minmax(0,1fr)/minmax(0,1fr)}header{padding-inline:14px}h1{font-size:18px}header p{font-size:12.5px}.map{grid-row:2}.panel{grid-row:3;border:0;border-top:1px solid var(--line)}.body{padding-inline:14px}[role=tab]{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0}.pick button{min-height:54px;border:1px solid #b9c7c4;border-radius:8px;background:#fff;padding:5px 6px;font-size:13px;line-height:1.35;text-align:left}.pick b{display:block;font-size:16px;font-variant-numeric:tabular-nums}.pick button[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}.pick i,.lg i{display:inline-block;width:11px;height:11px;border-radius:50%;border:1px solid #fff;margin-right:5px;vertical-align:-1px}
+#ch{height:auto}#ch text.g{font-size:13px;font-weight:600;fill:var(--ink)}.bar{display:grid;grid-template-columns:74px minmax(0,1fr) 92px;gap:8px;align-items:center;font-size:13.5px;min-height:38px;border:0;background:none;width:100%;text-align:left;padding:0;border-radius:6px}.bar:hover{background:var(--bg)}.bar[aria-pressed=true]{background:#e2efec}.trk{position:relative;height:16px;background:#edf1f0;border-radius:3px}.trk i{position:absolute;inset:0 auto 0 0;border-radius:3px}.trk s{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.lg{position:absolute;z-index:3;right:10px;bottom:38px;background:#fff;font-size:12.5px;line-height:1.5;padding:6px 10px;border-radius:8px;box-shadow:0 2px 10px #1c2b2a26}.lg span{display:block}
+@media(max-width:820px){.app{grid-template-rows:auto 38dvh minmax(0,1fr)}.lg{font-size:11.5px;padding:5px 8px;line-height:1.45}}.seg.two{grid-template-columns:1fr 1fr;margin:0 0 14px}.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 6px}.sum div{border-top:3px solid var(--deep);padding-top:6px}.sum dt{font-size:12.5px;line-height:1.35;color:var(--sub);min-height:2.7em}.sum dd{margin:0;font-size:27px;font-weight:700;line-height:1.2}.sum small{display:block;font-size:14px;color:#3f2b78}.kr{font-size:14px;margin-top:4px}.kr caption{text-align:left;font-weight:700;font-size:16px;padding:6px 0}.kr th,.kr td{text-align:left;vertical-align:top;padding:8px 6px 8px 0;line-height:1.55}.kr th{width:7.6em}.un{background:#45524f;color:#fff;border-radius:6px;padding:2px 10px}</style></head><body><div class="app">
+<header><h1>横瀬川のニッケル</h1><p>関東全体と比べて高い。理由は未判定</p></header>
+<aside class="panel"><div role="tablist" aria-label="画面">
+<button role="tab" id="t-body" aria-controls="p-body" aria-selected="true">結果</button><button role="tab" id="t-el" aria-controls="p-el" aria-selected="false">元素</button><button role="tab" id="t-src" aria-controls="p-src" aria-selected="false">方法</button></div>
+<div class="body" id="body">
+<section role="tabpanel" id="p-body" aria-labelledby="t-body"><h2>関東全体と比べて高い。理由は未判定</h2><p class="lead">横瀬川流域の河川堆積物（川底の砂や泥）6試料を、関東全体の1,457試料と比べました。</p>
+<div class="seg two" role="group" aria-label="見る元素"><button type="button" data-r="Ni" aria-pressed="true">ニッケル</button><button type="button" data-r="Cr" aria-pressed="false">クロム</button></div><dl class="sum" id="sum"></dl><p class="cmp" id="sumt"></p><p class="note">関東の中で見て高いという意味で、<b>基準値を超えたという意味ではありません。</b>試料は6件、集水域は重なり、採取は2011〜2014年です。</p>
+<h3>ニッケルだけでなく、53元素で見る</h3><svg id="all" role="img"></svg><p class="tip" id="tip2">点を押すと元素の値が出ます。</p><p style="font-size:14.5px">53元素のうち<b>48元素は、関東の中央値の0.5〜2倍</b>に入ります。大きく離れているのはニッケルとクロムです。最高値を除くと、ニッケルは3.04倍でほとんど変わらず、クロムは2.25倍に下がります。クロムは全量の値で、六価クロムの量ではありません。亜鉛とカドミウムは、6試料とも関東の中央値より低い値でした。</p><h3>個別調査記録（北から南）</h3><div class="pick" id="pick"></div><div id="say"></div>
+<h3 id="bh"></h3><svg id="ch" role="img"></svg><p class="tip" id="tip" aria-live="polite"></p>
+<h3>ニッケルとクロムの関係</h3><svg id="sc" role="img" style="height:290px"></svg><p class="cmp">灰色は関東の試料、色つきは流域の6試料、破線は外れ値の目安（中央値＋2MAD）です。軸は対数です。2元素の順位相関はρ＝0.84。4613027のCr/Ni比は2.4で、関東の中央の半分（2.1〜3.1）に入ります。</p>
+<h3>作った意味</h3><p style="font-size:14.5px">高い元素だけを取り出すと、その数字だけが広まります。流域の53元素をまとめて見られれば、目立つ元素も、関東と変わらない元素も、低い元素も、同じ場所で確かめられます。「大地の健康診断」で横瀬川を読むときの、共通の出発点になります。</p><h3>この地図の使い道</h3><ul class="read"><li><b>何が未確認かが分かる。</b>記録の「未確認」と「次の確認」に、地質図を担当する人の作品との照合など、まだ終わっていないことを残しています。</li><li><b>確かめたことを足していく。</b>個別調査記録は1つの表（CSV）です。書き換えると、この地図の表示も変わります。毎年の更新は、ここに確認の結果を足す形で続けられます。</li><li><b>ほかの流域でも作る。</b>流域の範囲を差し替えると、関東の別の流域でも同じ集計ができます。</li><li><b>自由に使う。</b>出典を示せば商用でも使えます。データは<a href="https://github.com/furuhashilab/YOKOZEatlas2026_morigawa_geochem-nickel_v1.0.0_AS" target="_blank" rel="noopener">GitHub</a>にあります。</li></ul><p class="note"><b>植栽地の土の値の代わりにはなりません。</b>6試料は集水域が重なり、独立した6地点でもありません。くわしくは「方法」の限界を見てください。</p></section>
+<section role="tabpanel" id="p-el" aria-labelledby="t-el" hidden><h2>元素を選んでくらべる</h2><label for="el" style="margin-top:8px">元素（53種類）</label><select id="el"></select><p class="cmp" id="eh"></p><div id="bars" style="margin-top:8px"></div><p class="cmp">黒い縦線は関東の中央値、破線は外れ値の目安（中央値＋2MAD）です。どちらも基準値ではありません。行を押すと、地図でその試料を囲みます。</p><p class="cmp" id="th"></p><label class="ck" id="arw"><input type="checkbox" id="ar" checked>関東のほかの1,451試料も地図に出す</label><p class="cmp" id="es"></p></section>
+<section role="tabpanel" id="p-src" aria-labelledby="t-src" hidden><h2>方法と限界</h2><div class="src">
+<p><b>主データ：</b><a href="https://gbank.gsj.jp/geochemmap/kanto/kantodata.html" target="_blank" rel="noopener">産総研地質調査総合センター「関東の地球化学図」</a>の<a href="https://gbank.gsj.jp/geochemmap/kanto/data/kanto.csv" target="_blank" rel="noopener">kanto.csv</a>（河川堆積物1,457試料、53元素、2011〜2014年採取）を加工して作成。<a href="https://www.gsj.jp/license/license.html" target="_blank" rel="noopener">利用規約</a>はCC BY 4.0互換です。</p>
+<p><b>外れ値の目安：</b>元素ごとに値を常用対数にし、目安1として中央値＋2MAD（MADは1.4826倍）、目安2として箱ひげ図の上側の内側フェンス（第3四分位＋1.5×四分位範囲）を計算しました。平均＋2標準偏差より外れ値に影響されにくい方法です［1］。環境基準ではありません。同じ2つの方法は、河川堆積物の研究でも使われています［3］。0と記録された12個の値は計算から除きました。</p>
+<p><b>zの意味：</b>（対数値−対数の中央値）÷MAD です。2より大きいと、目安1より高い値です。</p>
+<p><b>試料：</b>河川堆積物は、採取地点より上流の岩石や土が削られて混ざったものです［5］。乾燥後に80メッシュ（0.175 mm）以下をふるい分け、磁石で磁鉄鉱などの磁性鉱物を除いてから分析されています［4］。</p>
+<h3>このデータで言えないこと</h3><ul class="read"><li><b>基準値と比べたものではない。</b>「高い」は、関東の1,457試料の中で見て高いという意味です。環境基準などを超えたという意味ではありません。汚染かどうかは判定していません。人の活動の影響も分けていません。</li><li><b>中央値はバックグラウンド値ではない。</b>中央値も外れ値の目安も、ISO 19258の手順で決めた値ではありません。</li><li><b>独立した6地点ではない。</b>試料は6件だけで、同じ水系にあり集水域が重なります。そのため、1件ずつ記録しました。</li><li><b>植栽地の土の値の代わりにならない。</b>河川堆積物は上流の地質を反映し、植栽地の土はその場所でできた土です。でき方が違います。この値は80メッシュ（0.175 mm）以下の細かい粒を、磁性鉱物を除いて測ったものです［4］。土全体の値ではなく、6試料の中央値も代わりになりません。</li><li><b>植物が吸える量ではない。</b>全量濃度です。交換性Ca・Mg・K、pH、有効態リン酸は別に測る必要があります。</li><li><b>クロムは全量の値。</b>六価クロムの量を示すものではありません。</li><li><b>今の値とは言えない。</b>採取は2011〜2014年です。</li><li><b>偶然に目安より高くなる元素もありえる。</b>53元素を同時に見ているためです。</li></ul>
+<p id="ref1"><b>参考文献</b><br>［1］Reimann, Filzmoser &amp; Garrett (2005) Background and threshold: critical comparison of methods of determination. <i>Science of the Total Environment</i> 346, 1–16. <a href="https://doi.org/10.1016/j.scitotenv.2004.11.023" target="_blank" rel="noopener">doi</a><br>［2］Ohta et al. (2005) Influence of surface geology and mineral deposits on the spatial distributions of elemental concentrations in the stream sediments of Hokkaido, Japan. <a href="https://consensus.app/papers/details/w:c36e5106-70b4-4e71-902a-8ad4d35555d9/" target="_blank" rel="noopener">論文情報</a><br>［3］Medeiros Filho et al. Spatial distribution, potential sources and geochemical baseline of Fe and potentially toxic elements in stream sediments in Quadrilátero Ferrífero, Brazil. <a href="https://consensus.app/papers/details/w:052182e3-0685-4fc5-8ec7-fbfa424b904d/" target="_blank" rel="noopener">論文情報</a><br>［4］今井登・岡井貴司（2017）関東の地球化学図．GSJ地質ニュース 6(2), 62–72（方法は63〜64ページ）. <a href="https://www.gsj.jp/data/gcn/gsj_cn_vol6.no2_p62-72.pdf" target="_blank" rel="noopener">PDF</a><br>［5］産業技術総合研究所．地球化学図による全国的な有害元素のバックグラウンドと環境汚染評価手法の高度化に関する研究. <a href="https://www.env.go.jp/policy/digest/h16/pdf/mat06.pdf" target="_blank" rel="noopener">PDF</a></p>
+<p><b>下地：</b>川は<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>。このアプリに入っている川の線のデータは<a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a>で提供します。流域界は<a href="https://github.com/furuhashilab/YOKOZEatlas2026" target="_blank" rel="noopener">YOKOZE Atlas 2026</a>（CC0）。</p>
+<p><b>背景地図：</b><a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル</a>。</p>
+<p><b>きっかけ：</b><a href="https://mori-gene.jp/morigawa-cfg/" target="_blank" rel="noopener">MORIGAWA「大地の健康診断」体験会</a>。このアプリは12月 YOKOZE Atlas ハッカソンの作品で、MORIGAWAや埼玉県の公式アプリではありません。</p></div></section>
+</div></aside>
+<main class="map"><div id="map" aria-label="横瀬川流域の地図"></div><div class="tools"><select id="base" aria-label="背景地図"><option value="pale">淡色地図</option><option value="std">標準地図</option><option value="photo">空中写真</option></select></div><div class="state" id="bg" hidden>背景：内蔵の写真（加工）</div><div class="lg" id="lg"></div><div class="maperr" id="maperr" hidden>地図を読み込めませんでした。<br>結果と表は見られます。</div></main></div>
+<script type="module">
+// data/processed のGeoJSONを読む（1ファイル版では window.EMBED に同じ中身が入る）
+const EMBED=window.EMBED||{},FILE=(n,x)=>'YOKOZEatlas2026_morigawa_'+n+'_v1.0.0_AS.'+x;
+const load=async(n,x='geojson')=>{const f=FILE(n,x);if(EMBED[f])return EMBED[f];const r=await fetch('data/processed/'+f);if(!r.ok)throw Error(f+' '+r.status);return r.json();};
+const RECF='YOKOZEatlas2026_morigawa_survey-records_v1.0.0_AS.csv';
+let G={};
+try{const[kanto,basin,median,watershed,river]=await Promise.all([load('geochem-kanto'),load('geochem-basin'),load('geochem-stats','json'),load('watershed'),load('river-osm')]);G={kanto,basin,stats:median,watershed,river};}
+catch(e){document.getElementById('body').innerHTML='<p class="note">データを読み込めませんでした。通信を確かめて、開き直してください。</p>';throw e;}
+const REC=Object.fromEntries(readCSV(EMBED[RECF]??await(await fetch('data/records/'+RECF)).text()).map(x=>[x.sample_no,x])); // 個別調査記録。このCSVを書き換えると表示が変わる
+const ST=G.stats.elements,N=G.stats.samples,PHOTOS=EMBED.PHOTOS||[];
+const SAMPLES=G.basin.features.map(f=>({no:f.properties.sample_no,c:f.geometry.coordinates,v:f.properties}));
+const AROUND=G.kanto.features.filter(f=>!f.properties.in_watershed);
+const $=i=>document.getElementById(i),MORI=[139.106441,35.989121];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const NAME={Al:'酸化アルミニウム',Ca:'酸化カルシウム',Fe:'酸化鉄',K:'酸化カリウム',Mg:'酸化マグネシウム',Mn:'酸化マンガン',Na:'酸化ナトリウム',P:'リン酸（P₂O₅）',Ti:'酸化チタン',Li:'リチウム',Be:'ベリリウム',Sc:'スカンジウム',V:'バナジウム',Cr:'クロム',Co:'コバルト',Ni:'ニッケル',Cu:'銅',Zn:'亜鉛',Ga:'ガリウム',As:'ヒ素',Rb:'ルビジウム',Sr:'ストロンチウム',Y:'イットリウム',Zr:'ジルコニウム',Nb:'ニオブ',Mo:'モリブデン',Cd:'カドミウム',Sn:'スズ',Sb:'アンチモン',Cs:'セシウム',Ba:'バリウム',La:'ランタン',Ce:'セリウム',Pr:'プラセオジム',Nd:'ネオジム',Sm:'サマリウム',Eu:'ユウロピウム',Gd:'ガドリニウム',Tb:'テルビウム',Dy:'ジスプロシウム',Ho:'ホルミウム',Er:'エルビウム',Tm:'ツリウム',Yb:'イッテルビウム',Lu:'ルテチウム',Hf:'ハフニウム',Ta:'タンタル',Hg:'水銀',Tl:'タリウム',Pb:'鉛',Bi:'ビスマス',Th:'トリウム',U:'ウラン'};
+const unit=e=>['Al','Ca','Fe','K','Mg','Mn','Na','P','Ti'].includes(e)?'%':e==='Hg'?'µg/kg':'mg/kg';
+SAMPLES.sort((a,b)=>b.c[1]-a.c[1]);
+const num=v=>v===0?'0':v>=100?v.toFixed(0):v>=10?v.toFixed(1):v>=1?v.toFixed(2):v.toFixed(3),x1=v=>(v>=1?v.toFixed(1):v.toFixed(2))+'倍';
+const rat=(s,e)=>s.v[e]/ST[e].median,zed=(s,e)=>(Math.log10(s.v[e])-ST[e].log_median)/ST[e].log_mad;
+const dist=(a,b)=>Math.hypot((a[0]-b[0])*90150,(a[1]-b[1])*110950);
+const RAMP=['#dcd9e6','#b0a3d0','#7b64b0','#3f2b78'],cls=(e,v)=>v>ST[e].threshold_tukey?3:v>ST[e].threshold_mad?2:v>ST[e].median?1:0,col=(e,v)=>RAMP[cls(e,v)],CLS=['中央値以下','中央値〜目安','目安1より高い','目安2よりも高い'];
+let map=null,popup=null,sel=SAMPLES.reduce((a,b)=>dist(b.c,MORI)<dist(a.c,MORI)?b:a),el='Ni',mode='body';
+let res='Ni';
+const cur=()=>mode==='el'?el:res,mid=a=>{a=[...a].sort((x,y)=>x-y);const n=a.length>>1;return a.length%2?a[n]:(a[n-1]+a[n])/2;};
+function summary(){const all=G.kanto.features.map(f=>f.properties[res]),v=SAMPLES.map(o=>o.v[res]).sort((a,b)=>a-b),k=ST[res].median,m=mid(v),m5=mid(v.slice(0,-1)),rk=x=>1+all.filter(y=>y>x).length,low=rk(v[0])/N*100,top=rk(v.at(-1));
+  const c=(t,x,q)=>'<div><dt>'+t+'</dt><dd>'+x.toFixed(1)+(q?'<small>'+(x/k).toFixed(2)+'倍</small>':'')+'</dd></div>';
+  $('sum').innerHTML=c('関東全体の中央値',k)+c('流域6試料の中央値',m,1)+c('最高値を除いた中央値',m5,1);
+  $('sumt').textContent=NAME[res]+'（mg/kg）。最高は'+v.at(-1).toFixed(1)+'で、'+N.toLocaleString()+'試料中'+top+'位です。6試料とも関東の上位'+Math.ceil(low)+'%以内です。'+(res==='Ni'?'最高値1つで決まった結果ではありません。':'最高値を除くと倍率が下がるので、ニッケルより最高値の影響が大きい結果です。全量の値で、六価クロムの量ではありません。');
+  document.querySelectorAll('[data-r]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===res));}
+document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{res=b.dataset.r;if(popup){popup.remove();popup=null;}body();legend();draw();});
+
+// ----- タブ -----
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function show(t){tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;$(x.getAttribute('aria-controls')).hidden=!on;});$('body').scrollTop=0;mode=t.id==='t-el'?'el':'body';if(popup){popup.remove();popup=null;}if(mode==='el')bars();else if(t.id==='t-body')body();legend();draw();if(mode!=='el'&&map&&map.getZoom()<10)map.fitBounds([[139.080,35.925],[139.182,36.029]],{padding:20,duration:300});}
+tabs.forEach((t,i)=>{t.tabIndex=i?-1:0;t.onclick=()=>show(t);t.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const n=tabs[(i+d+tabs.length)%tabs.length];show(n);n.focus();}};});
+function legend(){const o=ST[cur()];$('lg').innerHTML='<b>'+esc(NAME[cur()])+'</b>'+(o.threshold_tukey>o.threshold_mad?CLS:CLS).map((t,i)=>'<span><i style="background:'+RAMP[i]+'"></i>'+t+'</span>').join('');}
+
+// ----- 結果 -----
+function choose(s,fly){sel=s;body();bars();draw();if(fly&&map&&!map.getBounds().contains(s.c))map.easeTo({center:s.c});}
+function body(){summary();
+  $('pick').innerHTML=SAMPLES.map((s,i)=>'<button data-i="'+i+'" aria-pressed="'+(s===sel)+'"><b><i style="background:'+col(res,s.v[res])+'"></i>'+num(s.v[res])+'</b>'+res+' mg/kg<br>MORIGAWAから '+(dist(s.c,MORI)/1000).toFixed(1)+'km</button>').join('');
+  const v=sel.v,o=v.over_mad.split(',').filter(Boolean),row=(k,t)=>'<tr><th scope="row">'+k+'</th><td>'+t+'</td></tr>';
+  const amt=e=>NAME[e]+' '+v[e].toFixed(1)+' mg/kg<br><small>関東全体の中央値'+num(ST[e].median)+'の'+x1(rat(sel,e))+(e==='Ni'?'、1,457試料中'+v.Ni_rank+'位（上位'+Math.max(.1,v.Ni_top_percent).toFixed(1)+'%）':'')+'</small>';
+  $('say').innerHTML='<table class="kr"><caption>試料'+sel.no+'</caption>'+row('理由','<b class="un">'+esc(REC[sel.no]?.reason||'未判定')+'</b>')+row('測定値',amt('Ni')+'<br>'+amt('Cr'))+
+   row('関東の中で特に高い元素',(o.length?o.map(e=>NAME[e].replace('酸化','')).join('、'):'なし')+'<br><small>外れ値の目安（中央値＋2MAD）より高い元素。基準値ではありません</small>')+
+   (k=>row('地質との関係',esc(k.geology_note))+row('未確認',esc(k.unconfirmed))+(k.checked?row('確認ずみ',esc(k.checked)):'')+row('次の確認',esc(k.next_checks))+row('記録の更新日',esc(k.updated)))(REC[sel.no]||{})+'</table>';
+  $('bh').textContent='試料'+sel.no+'の53元素（関東の中で、どれだけ外れているか）';
+  const W=$('ch').clientWidth||360,E=Object.keys(ST).map(e=>({e,z:zed(sel,e)})).sort((a,b)=>b.z-a.z),lo=Math.min(-3,...E.map(o=>o.z))-.3,hi=Math.max(3,...E.map(o=>o.z))+.3,H=230,T=16,B=26,L=26,y=v=>T+(hi-v)/(hi-lo)*(H-T-B),x=i=>L+8+i*(W-L-16)/52;
+  let s='<rect x="'+L+'" y="'+y(2)+'" width="'+(W-L-4)+'" height="'+(y(-2)-y(2))+'" fill="#eef3f2"/>';
+  for(let v=Math.ceil(lo/2)*2;v<=hi;v+=2)s+='<line x1="'+L+'" x2="'+(W-4)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="'+(v===2?'#45524f':v===0?'#1c2b2a':'#dbe3e1')+'"/><text x="'+(L-5)+'" y="'+(y(v)+4)+'" text-anchor="end">'+v+'</text>';
+  s+='<text x="'+(W-6)+'" y="'+(y(2)-5)+'" text-anchor="end" style="fill:#45524f">目安1（中央値＋2MAD）</text><text x="'+L+'" y="'+(H-6)+'">← 高い順に53元素 →　縦軸：z</text>';
+  const pts=E.map((o,i)=>({...o,x:x(i),y:y(o.z)}));
+  s+=pts.map(p=>'<circle cx="'+p.x+'" cy="'+p.y+'" r="'+(p.z>2?5:3.5)+'" fill="'+col(p.e,sel.v[p.e])+'" stroke="'+(p.z>2?'#fff':'#8b8371')+'" stroke-width="1"/>').join('');
+  const tag=[];for(const p of pts.filter(p=>p.z>2)){const t=tag.at(-1);if(t&&t.y0-p.z<.75){t.n.push(p.e);t.x=p.x;}else tag.push({n:[p.e],x:p.x,y:p.y,y0:p.z});} // 近い点の元素名は1つにまとめる
+  s+=tag.map(t=>'<text x="'+(t.x+9)+'" y="'+(t.y+(t.n.length>1?-3:4))+'" style="font-weight:700;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:3px">'+(t.n.length>6?t.n.slice(0,6).join('・')+' ほか'+(t.n.length-6):t.n.join('・'))+'</text>').join('');
+  const c=$('ch');c.setAttribute('viewBox','0 0 '+W+' '+H);c.style.height=H+'px';c.innerHTML=s;c.setAttribute('aria-label','試料'+sel.no+'の53元素のz。目安より高い元素：'+sel.v.over_mad);
+  c.onpointermove=c.onpointerdown=e=>{const q=c.getBoundingClientRect();let g=null,d=24;for(const p of pts){const k=Math.hypot(p.x-e.clientX+q.left,p.y-e.clientY+q.top);if(k<d){d=k;g=p;}}if(g)$('tip').textContent=NAME[g.e]+'（'+g.e+'）'+num(sel.v[g.e])+' '+unit(g.e)+'、中央値の'+x1(rat(sel,g.e))+'、z＝'+g.z.toFixed(1);};
+  $('tip').textContent='点を押すと元素の値が出ます。';scatter();overview();}
+function overview(){const c=$('all'),W=c.clientWidth||360,H=200,L=30,B=24,T=12,md=a=>{a=[...a].sort((x,y)=>x-y);return(a[2]+a[3])/2;},E=Object.keys(ST).map(e=>({e,r:md(SAMPLES.map(o=>o.v[e]))/ST[e].median})).sort((a,b)=>b.r-a.r),l=Math.log2,y=v=>T+(2-l(v))/3*(H-T-B),x=i=>L+8+i*(W-L-20)/52;
+  let s='<rect x="'+L+'" y="'+y(2)+'" width="'+(W-L-4)+'" height="'+(y(.5)-y(2))+'" fill="#eef3f2"/>';for(const v of[4,2,1,.5])s+='<line x1="'+L+'" x2="'+(W-4)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="'+(v===1?'#1c2b2a':'#cfd9d6')+'"/><text x="'+(L-4)+'" y="'+(y(v)+4)+'" text-anchor="end">'+v+'</text>';
+  const P=E.map((o,i)=>({...o,x:x(i),y:y(o.r)}));s+=P.map(p=>'<circle cx="'+p.x+'" cy="'+p.y+'" r="4" fill="'+(p.r>2?'#3f2b78':'#8f80bd')+'" stroke="#fff"/>').join('');
+  const q=e=>P.find(p=>p.e===e),t=(p,dx,dy,a,n)=>'<text x="'+(p.x+dx)+'" y="'+(p.y+dy)+'" text-anchor="'+a+'" style="font-weight:700;fill:var(--ink)">'+n+'</text>';s+=t(q('Cr'),9,2,'start','ニッケル・クロム')+t(q('Zn'),0,17,'end','亜鉛・カドミウム')+'<text x="'+L+'" y="'+(H-5)+'">縦軸：関東の中央値の何倍か（流域6試料の中央値）</text>';
+  c.setAttribute('viewBox','0 0 '+W+' '+H);c.style.height=H+'px';c.innerHTML=s;c.setAttribute('aria-label','53元素の、関東の中央値との比。48元素が0.5から2倍に入る');
+  c.onpointermove=c.onpointerdown=e=>{const b=c.getBoundingClientRect();let g=null,d=24;for(const p of P){const k=Math.hypot(p.x-e.clientX+b.left,p.y-e.clientY+b.top);if(k<d){d=k;g=p;}}if(g)$('tip2').textContent=NAME[g.e]+'（'+g.e+'）：関東の中央値の'+g.r.toFixed(2)+'倍';};}
+function scatter(){const W=$('sc').clientWidth||360,H=290,L=44,B=40,l=Math.log10,x=v=>L+(l(v)-l(1))/(l(1000)-l(1))*(W-L-12),y=v=>H-B-(l(v)-l(3))/(l(4000)-l(3))*(H-B-12);
+  let s='';for(const v of[1,10,100,1000])s+='<line x1="'+x(v)+'" x2="'+x(v)+'" y1="12" y2="'+(H-B)+'" stroke="#e3e9e7"/><text x="'+x(v)+'" y="'+(H-B+16)+'" text-anchor="middle">'+v+'</text>';for(const v of[10,100,1000])s+='<line x1="'+L+'" x2="'+(W-12)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#e3e9e7"/><text x="'+(L-5)+'" y="'+(y(v)+4)+'" text-anchor="end">'+v+'</text>';
+  s+='<path d="'+AROUND.filter(f=>f.properties.Ni>=1&&f.properties.Cr>=3).map(f=>'M'+x(f.properties.Ni).toFixed(1)+' '+y(f.properties.Cr).toFixed(1)+'h0').join('')+'" stroke="#9aa8a5" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/>';
+  s+='<path d="M'+x(ST.Ni.threshold_mad)+' 12V'+(H-B)+'M'+L+' '+y(ST.Cr.threshold_mad)+'H'+(W-12)+'" stroke="#45524f" stroke-dasharray="5 4"/>';
+  s+=SAMPLES.map(o=>'<circle cx="'+x(o.v.Ni)+'" cy="'+y(o.v.Cr)+'" r="'+(o===sel?8:6)+'" fill="'+col('Ni',o.v.Ni)+'" stroke="'+(o===sel?'#1c2b2a':'#fff')+'" stroke-width="2"/>').join('');
+  const m=SAMPLES.find(o=>o.no==='4613027');s+='<text x="'+(x(m.v.Ni)-10)+'" y="'+(y(m.v.Cr)-10)+'" text-anchor="end" style="font-weight:700;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:3px">4613027</text><text x="'+(L+(W-L)/2)+'" y="'+(H-5)+'" text-anchor="middle">ニッケル（mg/kg）</text><text x="'+(L+4)+'" y="24">クロム（mg/kg）</text>';
+  $('sc').setAttribute('viewBox','0 0 '+W+' '+H);$('sc').innerHTML=s;$('sc').setAttribute('aria-label','ニッケルとクロムの散布図。4613027は両方とも目安より高い');}
+$('pick').onclick=e=>{const b=e.target.closest('button');if(b)choose(SAMPLES[b.dataset.i],true);};
+
+// ----- 元素 -----
+$('el').innerHTML=Object.keys(NAME).sort((a,b)=>Math.max(...SAMPLES.map(s=>rat(s,b)))-Math.max(...SAMPLES.map(s=>rat(s,a)))).map(e=>'<option value="'+e+'">'+NAME[e]+'（'+e+'）最大 '+x1(Math.max(...SAMPLES.map(s=>rat(s,e))))+'</option>').join('');$('el').value=el;
+$('el').onchange=()=>{el=$('el').value;bars();legend();draw();};
+function bars(){const o=ST[el],mx=Math.max(o.median,...SAMPLES.map(s=>s.v[el]))*1.04;$('eh').innerHTML='関東の中央値は <b>'+num(o.median)+' '+unit(el)+'</b>。並び順は、流域での最大値が中央値より高い順です。';
+  $('bars').innerHTML=SAMPLES.map((s,i)=>'<button class="bar" data-i="'+i+'" aria-pressed="'+(s===sel)+'"><span>'+s.no+'</span><span class="trk"><i style="width:'+s.v[el]/mx*100+'%;background:'+col(el,s.v[el])+'"></i><s style="left:'+o.median/mx*100+'%"></s>'+(o.threshold_mad<mx?'<s style="width:0;background:none;border-left:2px dashed #45524f;left:'+o.threshold_mad/mx*100+'%"></s>':'')+'</span><span>'+num(s.v[el])+'<br><small>'+x1(rat(s,el))+'</small></span></button>').join('');
+  $('th').innerHTML='目安1（中央値＋2MAD）は <b>'+num(o.threshold_mad)+'</b>で、関東の'+o.over_mad+'試料がこれより高い値です。目安2（箱ひげ図）は <b>'+num(o.threshold_tukey)+'</b>で、'+o.over_tukey+'試料です。';$('es').textContent='';}
+$('bars').onclick=e=>{const b=e.target.closest('button');if(b)choose(SAMPLES[b.dataset.i],true);};$('ar').onchange=()=>{draw();if($('ar').checked&&map)map.fitBounds([[138.7,34.85],[140.9,37.1]],{padding:30});};
+
+// ----- 観察 -----
+function readCSV(t){const R=[];let row=[],c='',q=false;t=t.replace(/^\uFEFF/,'');for(let i=0;i<t.length;i++){const h=t[i];if(q){if(h==='"'){if(t[i+1]==='"'){c+='"';i++;}else q=false;}else c+=h;}else if(h==='"')q=true;else if(h===','){row.push(c);c='';}else if(h==='\n'||h==='\r'){if(h==='\r'&&t[i+1]==='\n')i++;row.push(c);c='';if(row.length>1)R.push(row);row=[];}else c+=h;}row.push(c);if(row.length>1)R.push(row);const H=R.shift()||[];return R.map(r=>Object.fromEntries(H.map((k,i)=>[k,r[i]])));}
+new ResizeObserver(()=>{if(!$('p-body').hidden)body();}).observe($('body'));
+
+// ----- 地図（点と線は自前のcanvasに描き、外部通信やWorkerが止まっても出す） -----
+let gl=null,ready=false,tileOK=false,tileErr=0;
+const cv=document.createElement('canvas'),ctx=cv.getContext('2d');cv.style.cssText='position:absolute;left:0;top:0;pointer-events:none';
+PHOTOS.forEach(p=>{p.img=new Image();p.img.onload=()=>{p.ok=true;bg();};p.img.src=p.src;});
+const fallback=()=>PHOTOS.length&&!tileOK&&tileErr>=2&&PHOTOS.every(p=>p.ok);
+function bg(){$('bg').hidden=tileOK||tileErr<2;$('bg').textContent=fallback()?'背景：内蔵の写真（加工）':'背景地図を読み込めません';draw();}
+let native=false;
+const fc=f=>({type:'FeatureCollection',features:f}),pt=(c,p)=>({type:'Feature',geometry:{type:'Point',coordinates:c},properties:p});
+async function addLayers(){
+  G.samples=fc(G.basin.features.map(f=>pt(f.geometry.coordinates,{sample_no:f.properties.sample_no})));
+  G.around=fc(AROUND.map(f=>pt(f.geometry.coordinates,{...f.properties})));
+  for(const k of['watershed','river','around','samples'])map.addSource(k,{type:'geojson',data:G[k]});
+  map.addSource('sel',{type:'geojson',data:fc([])});map.addSource('mori',{type:'geojson',data:fc([pt(MORI,{})])});
+  const step=['match',['get','r'],1,RAMP[1],2,RAMP[2],3,RAMP[3],RAMP[0]],circle=(id,r,c,w=2.5,sc='#fff')=>map.addLayer({id,type:'circle',source:id,paint:{'circle-radius':r,'circle-color':c,'circle-stroke-color':sc,'circle-stroke-width':w}}),line=(id,source,c,w)=>map.addLayer({id,type:'line',source,layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':c,'line-width':w}});
+  map.addLayer({id:'ws-fill',type:'fill',source:'watershed',paint:{'fill-color':'#78beb4','fill-opacity':.16}});line('ws-line','watershed','#134e4a',1.5);line('river-case','river','#ffffff',7);line('river','river','#2f8fd0',3.5);
+  circle('around',['interpolate',['linear'],['zoom'],7,2.5,9,4,12,6],step,['interpolate',['linear'],['zoom'],7,.4,9,1]);circle('mori',8,'#134e4a');circle('sel',15,'rgba(0,0,0,0)',3,'#1c2b2a');circle('samples',9,step);
+  native=true;cv.style.display='none';sync();
+  setTimeout(()=>{if(!map.isSourceLoaded('samples')){native=false;cv.style.display='';draw();}},6000); // 読み込めなければcanvasに切り替える
+}
+function sync(){
+  const by=new Map(SAMPLES.map(s=>[s.no,s]));for(const f of G.samples.features)f.properties.r=cls(cur(),by.get(String(f.properties.sample_no)).v[cur()]);
+  G.samples.features.sort(f=>String(f.properties.sample_no)===sel.no?1:-1);
+  if(mode==='el'&&$('ar').checked&&G.shown!==el){G.shown=el;for(const f of G.around.features)f.properties.r=cls(el,f.properties[el]);map.getSource('around').setData(G.around);}
+  map.getSource('samples').setData(G.samples);map.getSource('sel').setData(fc([pt(sel.c,{})]));
+  map.setLayoutProperty('around','visibility',mode==='el'&&$('ar').checked?'visible':'none');
+}
+async function workerOK(){try{const u=URL.createObjectURL(new Blob(['postMessage(1)'],{type:'text/javascript'})),w=new Worker(u);return await new Promise(r=>{w.onmessage=()=>{w.terminate();r(true);};w.onerror=()=>r(false);setTimeout(()=>r(false),2000);});}catch{return false;}}
+function draw(){if(!ready)return;if(native)return sync();const box=map.getContainer(),w=box.clientWidth,h=box.clientHeight,d=devicePixelRatio||1;if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d);cv.style.width=w+'px';cv.style.height=h+'px';}
+  ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h);ctx.lineJoin=ctx.lineCap='round';
+  if(fallback())for(const p of PHOTOS){const a=map.project(p.nw),b=map.project([p.se[0],p.nw[1]]),c=map.project([p.nw[0],p.se[1]]),W=p.img.naturalWidth,H=p.img.naturalHeight;ctx.save();ctx.transform((b.x-a.x)/W,(b.y-a.y)/W,(c.x-a.x)/H,(c.y-a.y)/H,a.x,a.y);ctx.drawImage(p.img,0,0);ctx.restore();}
+  const path=L=>{ctx.beginPath();L.forEach((c,i)=>{const p=map.project(c);i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y);});},st=(c,n)=>{ctx.strokeStyle=c;ctx.lineWidth=n;ctx.stroke();};
+  const z9=map.getZoom()<8.5?2.5:4;path(G.watershed.features[0].geometry.coordinates[0]);ctx.closePath();ctx.fillStyle='rgba(120,190,180,.16)';ctx.fill();st('#134e4a',1.5);const rv=G.river.features.flatMap(f=>f.geometry.type==='LineString'?[f.geometry.coordinates]:f.geometry.coordinates);for(const[c,n]of[['#ffffffd9',7],['#2f8fd0',3.5]])rv.forEach(L=>{path(L);st(c,n);});
+  const dot=(c,r,f,sq)=>{const p=map.project(c);ctx.beginPath();sq?ctx.rect(p.x-r,p.y-r,2*r,2*r):ctx.arc(p.x,p.y,r,0,7);ctx.fillStyle=f;ctx.fill();st('#fff',2.5);};
+  if(mode==='el'&&$('ar').checked)AROUND.forEach(f=>{const p=map.project(f.geometry.coordinates);if(p.x<-9||p.y<-9||p.x>w+9||p.y>h+9)return;ctx.beginPath();ctx.arc(p.x,p.y,z9,0,7);ctx.fillStyle=col(el,f.properties[el]);ctx.fill();st('#fff',.8);});
+  dot(MORI,8,'#134e4a',true);SAMPLES.forEach(s=>{if(s===sel){const p=map.project(s.c);ctx.beginPath();ctx.arc(p.x,p.y,16,0,7);st('#fff',6);st('#1c2b2a',3);}});[...SAMPLES].sort(s=>s===sel?1:-1).forEach(s=>dot(s.c,9,col(cur(),s.v[cur()])));}
+
+function hit(pt){const L=[...SAMPLES.map(s=>[s.c,()=>{choose(s);const e=cur();return'<b>試料 '+s.no+'</b><br>'+NAME[e]+' '+num(s.v[e])+' '+unit(e)+'<br>'+CLS[cls(e,s.v[e])];}]),[MORI,()=>'<b>MORIGAWA</b><br>「大地の健康診断」の場所。<br>この調査の試料は、ここでは採られていません。'],...(mode==='el'&&$('ar').checked?AROUND.map(f=>[f.geometry.coordinates,()=>'<b>試料 '+esc(f.properties.sample_no)+'</b><br>'+NAME[el]+' '+num(f.properties[el])+' '+unit(el)+'<br>'+CLS[cls(el,f.properties[el])]]):[])];let g=null,d=18;for(const o of L){const p=map.project(o[0]),q=Math.hypot(p.x-pt.x,p.y-pt.y);if(q<d){d=q;g=o;}}return g;}
+(async()=>{try{
+  const useNative=await workerOK();if(!useNative)window.Worker=class extends EventTarget{postMessage(){}terminate(){}}; // 使えない環境では起動しない
+  gl=await import('https://unpkg.com/maplibre-gl@6.21.0/dist/maplibre-gl.mjs');
+  const src=(p,e)=>({type:'raster',tiles:['https://cyberjapandata.gsi.go.jp/xyz/'+p+'/{z}/{x}/{y}.'+e],tileSize:256,minzoom:5,maxzoom:18,attribution:'<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル</a> | 川：<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>'});
+  const vis=()=>['pale','std','photo'].map(id=>({id,type:'raster',source:id,layout:{visibility:$('base').value===id?'visible':'none'}}));
+  map=new gl.Map({container:'map',bounds:[[139.080,35.925],[139.182,36.029]],fitBoundsOptions:{padding:{top:20,bottom:36,left:20,right:20}},minZoom:5.5,maxZoom:18,maxPitch:0,dragRotate:false,attributionControl:{compact:true},locale:{'NavigationControl.ZoomIn':'拡大','NavigationControl.ZoomOut':'縮小','AttributionControl.ToggleAttribution':'出典を表示','Popup.Close':'閉じる','Map.Title':'地図'},style:{version:8,sources:{pale:src('pale','png'),std:src('std','png'),photo:src('seamlessphoto','jpg')},layers:vis()}});
+  map.touchZoomRotate.disableRotation();map.addControl(new gl.NavigationControl({showCompass:false}),'top-right');
+  let timer;const wait=()=>{clearTimeout(timer);timer=setTimeout(()=>{if(!tileOK){tileErr=9;bg();}},7000);};wait();
+  map.on('error',e=>{if(e.sourceId){tileErr++;bg();}});map.on('sourcedata',e=>{if(e.tile?.state==='loaded'&&e.sourceId===$('base').value){tileOK=true;bg();}});
+  $('base').onchange=()=>{tileOK=false;tileErr=0;wait();vis().forEach(l=>map.setLayoutProperty(l.id,'visibility',l.layout.visibility));map.once('idle',()=>{if(tileErr<2&&map.areTilesLoaded())tileOK=true;bg();});bg();};
+  map.once('style.load',()=>{map.getCanvas().after(cv);ready=true;for(const[c,t,k]of[[MORI,'MORIGAWA','m']]){const e=document.createElement('div');e.className='tag '+k;e.textContent=t;new gl.Marker({element:e,anchor:'left',offset:[14,-12]}).setLngLat(c).addTo(map);}
+    ['move','render','resize'].forEach(e=>map.on(e,()=>{if(!native)draw();}));bg();if(useNative)addLayers().catch(e=>{console.error(e);native=false;cv.style.display='';draw();});
+    map.on('click',e=>{if(popup)popup.remove();const g=hit(e.point);if(g){popup=new gl.Popup({offset:12,maxWidth:'260px'}).setLngLat(g[0]).setHTML(g[1]()).addTo(map);return;}});});
+}catch(e){console.error(e);map=null;$('maperr').hidden=false;}})();
+legend();body();bars();
+</script></body></html>
