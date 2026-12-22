@@ -36,6 +36,21 @@ MORIGAWAでは「大地の健康診断」という体験会が開かれていま
 
 ## 提出データセット
 
+**横瀬川の6試料 × 主要4元素（ニッケル、クロム、マグネシウム、亜鉛）**
+
+同じデータを、4つの形式で用意しました。
+
+| 形式 | ファイル |
+|---|---|
+| GeoJSON | [YOKOZEatlas2026_morigawa_geochem-4elements_v1.0.0_AS.geojson](data/processed/YOKOZEatlas2026_morigawa_geochem-4elements_v1.0.0_AS.geojson) |
+| PMTiles | [YOKOZEatlas2026_morigawa_geochem-4elements_v1.0.0_AS.pmtiles](data/processed/YOKOZEatlas2026_morigawa_geochem-4elements_v1.0.0_AS.pmtiles) |
+| FlatGeobuf | [YOKOZEatlas2026_morigawa_geochem-4elements_v1.0.0_AS.fgb](data/processed/YOKOZEatlas2026_morigawa_geochem-4elements_v1.0.0_AS.fgb) |
+| GeoParquet | [YOKOZEatlas2026_morigawa_geochem-4elements_v1.0.0_AS.parquet](data/processed/YOKOZEatlas2026_morigawa_geochem-4elements_v1.0.0_AS.parquet) |
+
+表で開く場合は [CSV](data/processed/YOKOZEatlas2026_morigawa_geochem-4elements_v1.0.0_AS.csv)、元のRAWデータは [kanto.csv](data/raw/kanto.csv) です。測定値、関東の中央値、比、1,457試料中の順位が入っています。`python3 scripts/build_4elements.py` で作り直せます。
+
+### 使ったデータ
+
 使ったデータは4つです。
 
 | | データ | 役割 | ファイル |
@@ -186,6 +201,7 @@ data/raw/                  元データ（加工なし）
 data/records/              個別調査記録（毎年ここを更新する）
 data/processed/            GeoJSON・JSON・CSV
 scripts/build_data.py      変換と集計
+scripts/build_4elements.py 提出データセット（4形式）を作る
 scripts/verify.py          数値と言い回しの検証
 docs/blog.md               ブログ原稿
 docs/talk.md               発表の原稿

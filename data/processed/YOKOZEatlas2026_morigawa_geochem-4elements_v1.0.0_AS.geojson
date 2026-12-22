@@ -1,0 +1,194 @@
+{
+ "type": "FeatureCollection",
+ "name": "YOKOZEatlas2026_morigawa_geochem-4elements_v1.0.0_AS",
+ "attribution": "産総研地質調査総合センター「関東の地球化学図」を加工して作成",
+ "license": "CC BY 4.0",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     139.11039,
+     35.9843
+    ]
+   },
+   "properties": {
+    "sample_no": "4613027",
+    "Ni_mg_kg": 468.792,
+    "Ni_kanto_median_mg_kg": 25.445,
+    "Ni_ratio": 18.42,
+    "Ni_rank_of_1457": 1,
+    "Cr_mg_kg": 1102.717,
+    "Cr_kanto_median_mg_kg": 64.245,
+    "Cr_ratio": 17.16,
+    "Cr_rank_of_1457": 4,
+    "Mg_pct": 8.72,
+    "Mg_kanto_median_pct": 3.412,
+    "Mg_ratio": 2.56,
+    "Mg_rank_of_1457": 3,
+    "Zn_mg_kg": 103.351,
+    "Zn_kanto_median_mg_kg": 152.1,
+    "Zn_ratio": 0.68,
+    "Zn_rank_of_1457": 1188,
+    "cause": "未判定",
+    "sampled": "2011-12/2014-03"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     139.11001,
+     35.98059
+    ]
+   },
+   "properties": {
+    "sample_no": "4613028",
+    "Ni_mg_kg": 146.224,
+    "Ni_kanto_median_mg_kg": 25.445,
+    "Ni_ratio": 5.75,
+    "Ni_rank_of_1457": 30,
+    "Cr_mg_kg": 357.599,
+    "Cr_kanto_median_mg_kg": 64.245,
+    "Cr_ratio": 5.57,
+    "Cr_rank_of_1457": 32,
+    "Mg_pct": 6.262,
+    "Mg_kanto_median_pct": 3.412,
+    "Mg_ratio": 1.84,
+    "Mg_rank_of_1457": 94,
+    "Zn_mg_kg": 89.488,
+    "Zn_kanto_median_mg_kg": 152.1,
+    "Zn_ratio": 0.59,
+    "Zn_rank_of_1457": 1332,
+    "cause": "未判定",
+    "sampled": "2011-12/2014-03"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     139.11031,
+     36.02072
+    ]
+   },
+   "properties": {
+    "sample_no": "5101002",
+    "Ni_mg_kg": 83.315,
+    "Ni_kanto_median_mg_kg": 25.445,
+    "Ni_ratio": 3.27,
+    "Ni_rank_of_1457": 85,
+    "Cr_mg_kg": 258.914,
+    "Cr_kanto_median_mg_kg": 64.245,
+    "Cr_ratio": 4.03,
+    "Cr_rank_of_1457": 42,
+    "Mg_pct": 3.524,
+    "Mg_kanto_median_pct": 3.412,
+    "Mg_ratio": 1.03,
+    "Mg_rank_of_1457": 694,
+    "Zn_mg_kg": 93.816,
+    "Zn_kanto_median_mg_kg": 152.1,
+    "Zn_ratio": 0.62,
+    "Zn_rank_of_1457": 1303,
+    "cause": "未判定",
+    "sampled": "2011-12/2014-03"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     139.12238,
+     35.94851
+    ]
+   },
+   "properties": {
+    "sample_no": "4613023",
+    "Ni_mg_kg": 77.443,
+    "Ni_kanto_median_mg_kg": 25.445,
+    "Ni_ratio": 3.04,
+    "Ni_rank_of_1457": 98,
+    "Cr_mg_kg": 144.765,
+    "Cr_kanto_median_mg_kg": 64.245,
+    "Cr_ratio": 2.25,
+    "Cr_rank_of_1457": 126,
+    "Mg_pct": 5.376,
+    "Mg_kanto_median_pct": 3.412,
+    "Mg_ratio": 1.58,
+    "Mg_rank_of_1457": 223,
+    "Zn_mg_kg": 119.185,
+    "Zn_kanto_median_mg_kg": 152.1,
+    "Zn_ratio": 0.78,
+    "Zn_rank_of_1457": 1011,
+    "cause": "未判定",
+    "sampled": "2011-12/2014-03"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     139.16452,
+     35.96677
+    ]
+   },
+   "properties": {
+    "sample_no": "4613030",
+    "Ni_mg_kg": 54.246,
+    "Ni_kanto_median_mg_kg": 25.445,
+    "Ni_ratio": 2.13,
+    "Ni_rank_of_1457": 199,
+    "Cr_mg_kg": 117.851,
+    "Cr_kanto_median_mg_kg": 64.245,
+    "Cr_ratio": 1.83,
+    "Cr_rank_of_1457": 205,
+    "Mg_pct": 5.115,
+    "Mg_kanto_median_pct": 3.412,
+    "Mg_ratio": 1.5,
+    "Mg_rank_of_1457": 267,
+    "Zn_mg_kg": 108.605,
+    "Zn_kanto_median_mg_kg": 152.1,
+    "Zn_ratio": 0.71,
+    "Zn_rank_of_1457": 1127,
+    "cause": "未判定",
+    "sampled": "2011-12/2014-03"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     139.11316,
+     35.97548
+    ]
+   },
+   "properties": {
+    "sample_no": "4613029",
+    "Ni_mg_kg": 53.829,
+    "Ni_kanto_median_mg_kg": 25.445,
+    "Ni_ratio": 2.12,
+    "Ni_rank_of_1457": 210,
+    "Cr_mg_kg": 113.641,
+    "Cr_kanto_median_mg_kg": 64.245,
+    "Cr_ratio": 1.77,
+    "Cr_rank_of_1457": 233,
+    "Mg_pct": 4.703,
+    "Mg_kanto_median_pct": 3.412,
+    "Mg_ratio": 1.38,
+    "Mg_rank_of_1457": 362,
+    "Zn_mg_kg": 105.446,
+    "Zn_kanto_median_mg_kg": 152.1,
+    "Zn_ratio": 0.69,
+    "Zn_rank_of_1457": 1165,
+    "cause": "未判定",
+    "sampled": "2011-12/2014-03"
+   }
+  }
+ ]
+}
