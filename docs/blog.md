@@ -34,15 +34,21 @@
 
 近所と比べると、横瀬川は1.4倍です。どこまでを近所とするかで、1.3〜2.3倍と変わります。
 
-## 岩のせい？ 街のせい？
+## 街の影響？ それとも、上流の岩や地層？
 
-ニッケルだけ見ても、どこから来たのかは分かりません。そこで、一緒に増えるはずの元素を見ました。
+ニッケルやクロムは、人の活動で高くなることがあります。
 
-**岩が削れて流れてきたなら、クロムも増えるはず。** 見てみたら、6試料とも高い。
+東京を含む東日本の調査では、人口の多い地域の川底の砂で、**クロム、ニッケル、亜鉛、銅、鉛などがそろって高い**と報告されています［1］。めっき工場の下流でも、ニッケル、クロム、亜鉛、銅が一緒にたまっていました［2］。
 
-**街の影響なら、亜鉛も増えるはず。** 見てみたら、6試料とも低い。
+街の影響なら、ニッケルとクロムだけでなく、**亜鉛も高くなるはず**です。
 
-だから、街より岩っぽいです。
+でも横瀬川では、亜鉛は6試料とも関東の中央値より低い値でした。ニッケルとクロムは高いのに、亜鉛は高くない。街の影響とは、合いにくい結果です。
+
+**なら、上流の石や地層？** という疑問に行きつきました。
+
+ニッケルとクロムは、自然の岩からも増えます。イタリアの川では、川底の砂のニッケルとクロムが多いのは、上流に蛇紋岩になった超苦鉄質岩があるためだと報告されています［3］。北海道でも、苦鉄質・超苦鉄質岩を含む地層の流域で、マグネシウム、クロム、ニッケル、コバルトなどが高くなっていました［4］。
+
+横瀬川では、マグネシウムも6試料とも関東の中央値より高い値です。だから、街より岩っぽいです。
 
 ## でも、「未判定」
 
@@ -64,7 +70,14 @@
 
 **出典：** 産総研地質調査総合センター「[関東の地球化学図](https://gbank.gsj.jp/geochemmap/kanto/kantodata.html)」を加工して作成／川の線：[© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)（ODbL）／流域界：YOKOZE Atlas 2026（CC0）／背景地図と地形：国土地理院「[地理院タイル](https://maps.gsi.go.jp/development/ichiran.html)」を加工
 
-**参考：** [モリジェネ「横瀬町MORIGAWA『大地の健康診断』体験会」](https://mori-gene.jp/morigawa-cfg/)／[今井・岡井（2017）GSJ地質ニュース 6(2)](https://www.gsj.jp/data/gcn/gsj_cn_vol6.no2_p62-72.pdf)／[Ohta et al.（2005）Journal of Geochemical Exploration](https://doi.org/10.1016/j.gexplo.2005.04.002)／[Ohta et al.（2005）Applied Geochemistry](https://doi.org/10.1016/j.apgeochem.2004.12.005)／[国土交通省「河川水質調査要領 第Ⅶ章 底質調査」](https://www.mlit.go.jp/river/shishin_guideline/kasen/suishitsu/youryou_ref7.pdf)
+**論文**（要旨で確認）
+
+- ［1］[Ohta et al.（2011）Regional geochemical mapping in eastern Japan including the nation's capital, Tokyo. *Geochemistry: Exploration, Environment, Analysis*](https://doi.org/10.1144/1467-7873/10-042)
+- ［2］[Hang et al.（2008）Characteristics and accumulation of heavy metals in sediments originated from an electroplating plant. *Journal of Hazardous Materials*](https://doi.org/10.1016/j.jhazmat.2008.07.045)
+- ［3］[Laterza & Franceschini（2013）Influence of ophiolitic rocks on the spatial distribution of chromium and nickel in stream sediments of the Cecina River basin (Tuscany, Italy). *Ofioliti*](https://doi.org/10.4454/ofioliti.v38i1.416)
+- ［4］[Ohta et al.（2005）Influence of surface geology and mineral deposits on the spatial distributions of elemental concentrations in the stream sediments of Hokkaido, Japan. *Journal of Geochemical Exploration*](https://doi.org/10.1016/j.gexplo.2005.04.002)
+
+**そのほかの参考：** [モリジェネ「横瀬町MORIGAWA『大地の健康診断』体験会」](https://mori-gene.jp/morigawa-cfg/)／[今井・岡井（2017）GSJ地質ニュース 6(2)](https://www.gsj.jp/data/gcn/gsj_cn_vol6.no2_p62-72.pdf)／[国土交通省「河川水質調査要領 第Ⅶ章 底質調査」](https://www.mlit.go.jp/river/shishin_guideline/kasen/suishitsu/youryou_ref7.pdf)
 
 **リポジトリ：** [GitHub](https://github.com/furuhashilab/YOKOZEatlas2026_morigawa_geochem-nickel_v1.0.0_AS)
 
