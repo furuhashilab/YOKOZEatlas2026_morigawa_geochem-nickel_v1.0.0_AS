@@ -1,0 +1,1 @@
+# YOKOZEatlas2026_morigawa_geochem-nickel_v1.0.0_AS
