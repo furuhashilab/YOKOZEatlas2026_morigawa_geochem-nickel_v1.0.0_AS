@@ -54,11 +54,13 @@
 
 ただ、玄武岩だけでは説明がつきません。海底の玄武岩に含まれるクロムは平均254 mg/kg［6］ですが、この砂には1103 mg/kgもあったからです。
 
-そこで考えたのが、蛇紋岩です。ニッケルとクロムを多く含む石で、約15 km東の毛呂山町では、変成玄武岩の中に厚さ数mの蛇紋岩が点在しています［7］。その近くの川砂も、ニッケルが関東の約10〜12倍、クロムも約10〜11倍と高い値でした。
+はじめに疑ったのは、クロムの多い蛇紋岩でした。でも、調べた範囲では、横瀬町内に蛇紋岩の産地は見つかりませんでした。
 
-地質図にのらないほど小さな蛇紋岩が、この沢の上流にも隠れている。これが私の予測です。
+そこで次に考えたのが、ピクライトです。マグネシウム、ニッケル、クロムの多い、玄武岩の仲間です。横瀬の苅米から丸山にかけては、御荷鉾（みかぶ）緑色岩類という玄武岩の溶岩などが分布しています［7］。約8 km北東の堂平山のあたりでは、同じ御荷鉾の石の中にピクライトが報告されています［8］。
 
-まだ予測なので、外れているかもしれません。上流の範囲に、地質図では蛇紋岩が描かれていません。クロムを含む重い鉱物が、砂に集まっただけの可能性もあります。沢の石を見れば、答え合わせができます。
+この沢の上流の緑の石にも、ピクライトが混じっている。これが私の予測です。
+
+まだ予測なので、外れているかもしれません。この沢でピクライトが見つかったという報告は、見つけていません。クロムを含む重い鉱物が、砂に集まっただけの可能性もあります。沢の石を見れば、答え合わせができます。
 
 なお、試料は6つと少なく、採取されたのは2011年12月から2014年3月です。流域全体や、現在の値を示すものではありません。
 
@@ -80,7 +82,8 @@
 - ［4］[Ohta et al.（2005）Influence of surface geology and mineral deposits on the spatial distributions of elemental concentrations in the stream sediments of Hokkaido, Japan. *Journal of Geochemical Exploration*](https://doi.org/10.1016/j.gexplo.2005.04.002)
 - ［5］[国土交通省「河川水質調査要領 第Ⅶ章 底質調査」](https://www.mlit.go.jp/river/shishin_guideline/kasen/suishitsu/youryou_ref7.pdf)
 - ［6］[Gale et al.（2013）The mean composition of ocean ridge basalts. *Geochemistry, Geophysics, Geosystems*](https://doi.org/10.1029/2012GC004334)
-- ［7］[原・久田（2021）関東山地東縁部に分布する蛇紋岩のクロムスピネル化学組成. 地質調査研究報告 72(5)](https://www.gsj.jp/data/bulletin/72_05_03.pdf)
+- ［7］[松岡ほか（2016）埼玉県秩父市影森～横瀬町芦ヶ久保の秩父帯北帯の地質と産出したフズリナ類と放散虫化石. 川博紀要 16](https://www.river-museum.jp/wp/wp-content/uploads/2019/03/kawahaku-kiyouNo16_P33-42.pdf)
+- ［8］[Ichiyama et al.（2014）Jurassic plume-origin ophiolites in Japan: accreted fragments of oceanic plateaus. *Contributions to Mineralogy and Petrology*](https://doi.org/10.1007/s00410-014-1019-1)（要旨で確認）
 
 **そのほかの参考：** [モリジェネ「横瀬町MORIGAWA『大地の健康診断』体験会」](https://mori-gene.jp/morigawa-cfg/)／[今井・岡井（2017）GSJ地質ニュース 6(2)](https://www.gsj.jp/data/gcn/gsj_cn_vol6.no2_p62-72.pdf)
 
