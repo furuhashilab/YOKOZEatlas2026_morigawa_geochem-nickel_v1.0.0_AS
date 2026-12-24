@@ -8,7 +8,7 @@ import csv, math
 P = 'data/processed/YOKOZEatlas2026_morigawa_'
 rows = list(csv.DictReader(open(P + 'upstream-64samples_v1.0.0_AS.csv', encoding='utf-8-sig')))
 D = [(r['sample_no'], float(r['mafic_metamorphic_percent']) / 100, float(r['Cr_mg_kg']), float(r['Ni_mg_kg'])) for r in rows]
-CREEKS = [('A', 139.12751, 35.97988, 0.31, 99), ('B', 139.12133, 35.99391, 3.00, 94), ('C', 139.13112, 35.97752, 0.63, 92), ('E', 139.11429, 35.99085, 0.20, 100)]
+CREEKS = [('A', 139.12751, 35.97988, 0.31, 99), ('C', 139.13112, 35.97752, 0.63, 92), ('D', 139.10966, 35.98044, 1.04, 74), ('E', 139.11429, 35.99085, 0.20, 100)]
 
 def fit(d, j, grid):
     best = None

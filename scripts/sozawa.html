@@ -22,7 +22,7 @@ const pj=(lon,lat)=>[((lon+180)/360*n2-X0)*S,((1-Math.asinh(Math.tan(lat*Math.PI
 path();c.fillStyle='#fff';c.fill();const wd=c.getImageData(0,0,W,H).data,inW=i=>wd[i*4+3]>128;
 
 const mix=i=>{let g=0,n=0,s=0;for(const k of F.up(i)){const r=rgb[k]>>16,q=rgb[k]>>8&255,e=rgb[k]&255;if(r+q+e<70&&q<60)continue;n++;if(rgb[k]===0x007100)g++;if(r===62&&q===0&&e===160)s++;}return[g/n*100,s/n*100];};
-const T=pj(139.11039,35.9843),N1=pj(139.106715833,35.987011615),N2=pj(139.126135528,35.992253194),D=(i,t)=>Math.hypot(t[0]-i%W,t[1]-(i/W|0))*cell;
+const T=pj(139.10722,35.98748),N1=pj(139.106715833,35.987011615),N2=pj(139.126135528,35.992253194),D=(i,t)=>Math.hypot(t[0]-i%W,t[1]-(i/W|0))*cell;
 let i=-1,bd=1e9;for(let k=0;k<N;k++)if(F.acc[k]*km2>2.5&&F.acc[k]*km2<3.05&&D(k,pj(139.12133,35.99391))<bd){bd=D(k,pj(139.12133,35.99391));i=k;}
 say('始点までのずれ '+bd.toFixed(0)+'m');let d=0,next=0,near=1e9,prev=-1;const cut=[];
 while(i>=0&&d<4000){const a=F.acc[i]*km2;if(prev>=0&&a>F.acc[prev]*km2+2){const m=mix(prev),t=ll(prev%W,prev/W|0);say(`合流直前 ${t.map(v=>v.toFixed(5))} 面積${(F.acc[prev]*km2).toFixed(2)} 緑色岩${m[0].toFixed(1)}% 蛇紋岩${m[1].toFixed(1)}% 4613027まで${D(prev,T).toFixed(0)}m → 合流後${a.toFixed(2)}km2`);break;}

@@ -8,6 +8,7 @@
 """
 import csv, json, math, statistics as st, sys
 from pathlib import Path
+from coords import lonlat
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW, OUT = ROOT / "data/raw", ROOT / "data/processed"
@@ -44,7 +45,7 @@ def inside(x, y):
 
 features, basin = [], []
 for r in rows:
-    x, y = float(r["Keido"]), float(r["Ido"])
+    x, y = lonlat(r)
     p = {"sample_no": r["No"], "in_watershed": inside(x, y), **{e: float(r[e]) for e in elements}}
     geom = {"type": "Point", "coordinates": [x, y]}
     features.append({"type": "Feature", "geometry": geom, "properties": p})

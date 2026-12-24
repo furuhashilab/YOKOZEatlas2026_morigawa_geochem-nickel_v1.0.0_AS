@@ -25,7 +25,7 @@ const ROCK=[['変成玄武岩',0,113,0],['泥質片岩',66,140,214],['蛇紋岩'
 const rock=c=>{const r=c>>16,g=c>>8&255,b=c&255;if(r+g+b<70&&g<60)return'線・文字';let m=1e9,n='';for(const q of ROCK){const d=(r-q[1])**2+(g-q[2])**2+(b-q[3])**2;if(d<m){m=d;n=q[0];}}return m>2500?'その他 '+[r,g,b]:n;};
 const kids=()=>{const a=new Int32Array(N+1);for(let i=0;i<N;i++)if(down[i]>=0)a[down[i]+1]++;for(let i=0;i<N;i++)a[i+1]+=a[i];const p=a.slice(),l=new Int32Array(N);for(let i=0;i<N;i++)if(down[i]>=0)l[p[down[i]]++]=i;return[a,l];},[ks,kl]=kids();
 const up=i=>{const m=new Uint8Array(N),st=[i];m[i]=1;while(st.length){const c=st.pop();for(let k=ks[c];k<ks[c+1];k++)if(!m[kl[k]]){m[kl[k]]=1;st.push(kl[k]);}}return m;};
-const P={'4613027':[139.11039,35.9843],'4613028':[139.11001,35.98059],'4613029':[139.11316,35.97548],'5101002':[139.11031,36.02072],'4613023':[139.12238,35.94851],'4613030':[139.16452,35.96677]};
+const P={'4613027':[139.10722,35.98748],'4613028':[139.10684,35.98377],'4613029':[139.10999,35.97866],'5101002':[139.11031,36.02072],'4613023':[139.12238,35.94851],'4613030':[139.16452,35.96677]};
 const masks={};
 for(const[no,c]of Object.entries(P)){const[x,y]=px(...c);let last=-1;
   for(const R of[50,100,150,250]){const r=Math.ceil(R/cell);let b=-1;for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++)if(Math.hypot(dx,dy)*cell<=R){const j=(y+dy)*W+x+dx;if(b<0||acc[j]>acc[b])b=j;}

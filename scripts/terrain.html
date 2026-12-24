@@ -1,4 +1,4 @@
-<!doctype html><meta charset="utf-8"><title>いちばん高い試料のまわりの地形</title><body style="font:13px sans-serif;margin:8px"><h1 style="font-size:18px">いちばん高い試料のまわりの地形</h1><p>5 mメッシュの標高から、沢・尾根・崖と水が集まる範囲を調べます。出典：国土地理院「標高タイル」、産総研「20万分の1日本シームレス地質図V2」「関東の地球化学図」を加工して作成。</p><pre id="o">計算中…</pre><canvas id="c" style="width:2560px"></canvas><script type="module">
+<!doctype html><meta charset="utf-8"><title>いちばん高い試料のまわりの地形</title><body style="font:13px sans-serif;margin:8px"><h1 style="font-size:18px">いちばん高い試料のまわりの地形</h1><p>番号が46で始まる試料は、日本測地系の座標とみて世界測地系に直しています。5 mメッシュの標高から、沢・尾根・崖と水が集まる範囲を調べます。出典：国土地理院「標高タイル」、産総研「20万分の1日本シームレス地質図V2」「関東の地球化学図」を加工して作成。</p><pre id="o">計算中…</pre><canvas id="c" style="width:2560px"></canvas><script type="module">
 const Z=15,X0=29044,Y0=12866,NX=5,NY=5;
 const S=256,n2=2**Z,W=NX*S,H=NY*S,N=W*H,o=document.getElementById('o'),log=[];const say=t=>{log.push(t);o.textContent=log.join('\n');};
 const px=(lon,lat)=>[Math.floor(((lon+180)/360*n2-X0)*S),Math.floor(((1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)/2*n2-Y0)*S)],ll=(x,y)=>[(X0+(x+.5)/S)/n2*360-180,Math.atan(Math.sinh(Math.PI*(1-2*(Y0+(y+.5)/S)/n2)))*180/Math.PI],cell=40075016.7*Math.cos(35.98*Math.PI/180)/n2/S;
@@ -15,7 +15,7 @@ function flow(h){const heap=new Int32Array(N),key=new Float64Array(N);let len=0;
  return{f,down,acc,up:i=>{const L=[i];for(let a=0;a<L.length;a++)for(let k=ks[L[a]];k<ks[L[a]+1];k++)L.push(kl[k]);return L;}};}
 const outlet=(acc,lon,lat,R)=>{const[x,y]=px(lon,lat),r=Math.ceil(R/cell);let b=-1;for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++)if(Math.hypot(dx,dy)*cell<=R){const j=(y+dy)*W+x+dx;if(b<0||acc[j]>acc[b])b=j;}return b;};
 
-const Q=[['4613027',139.11039,35.9843],['4613028',139.11001,35.98059],['4613029',139.11316,35.97548],['MORIGAWA',139.106441,35.989121]];
+const Q=[['4613027',139.10722,35.98748],['4613028',139.10684,35.98377],['4613029',139.10999,35.97866],['MORIGAWA',139.106441,35.989121]];
 try{const h=new Float32Array(N).fill(NaN),rgb=new Uint32Array(N);let fill=0;
 await pool([...Array(NX*NY).keys()],8,async i=>{const tx=i%NX,ty=i/NX|0,X=X0+tx,Y=Y0+ty,q=64;const[a,b,g]=await Promise.all([img(`https://cyberjapandata.gsi.go.jp/xyz/dem5a_png/15/${X}/${Y}.png`),img(`https://cyberjapandata.gsi.go.jp/xyz/dem_png/14/${X>>1}/${Y>>1}.png`,(X&1)*128,(Y&1)*128,128),img(`https://gbank.gsj.jp/seamless/v2/api/1.2/tiles/13/${Y>>2}/${X>>2}.png`,(X&3)*q,(Y&3)*q,q)]);
  for(let y=0;y<S;y++)for(let x=0;x<S;x++){const k=(y*S+x)*4,j=(ty*S+y)*W+tx*S+x;let v=a?el(a,k):NaN;if(isNaN(v)){v=el(b,k)||0;fill++;}h[j]=v;rgb[j]=g[k]<<16|g[k+1]<<8|g[k+2];}});

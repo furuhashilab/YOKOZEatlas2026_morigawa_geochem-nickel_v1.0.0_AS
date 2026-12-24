@@ -5,6 +5,7 @@
 """
 import csv, statistics as st, sys
 from pathlib import Path
+from coords import lonlat
 
 ROOT = Path(__file__).resolve().parent.parent
 rows = list(csv.DictReader(open(ROOT / "data/raw/kanto.csv", encoding="utf-8-sig")))
@@ -45,15 +46,15 @@ def km(a, b):  # 2点間の距離（球面）
 def high(e):  # 目安1（対数の中央値＋2MAD）より高い試料の場所
     logs = [math.log10(float(r[e])) for r in rows if float(r[e]) > 0]; m = st.median(logs)
     cut = m + 2 * 1.4826 * st.median(abs(v - m) for v in logs)
-    return [(float(r["Keido"]), float(r["Ido"])) for r in rows if float(r[e]) > 0 and math.log10(float(r[e])) > cut]
+    return [lonlat(r) for r in rows if float(r[e]) > 0 and math.log10(float(r[e])) > cut]
 
 
-yokoze = next((float(r["Keido"]), float(r["Ido"])) for r in rows if r["No"] == "4613027"); tokyo = (139.7671, 35.6812)
-every = [(float(r["Keido"]), float(r["Ido"])) for r in rows]
+yokoze = next(lonlat(r) for r in rows if r["No"] == "4613027"); tokyo = (139.7671, 35.6812)
+every = [lonlat(r) for r in rows]
 for e, name, c, want in (("Ni", "4613027", yokoze, (63, 41)), ("Zn", "東京駅", tokyo, (83, 66)), ("Ni", "東京駅", tokyo, (63, 24)), ("Zn", "4613027", yokoze, (83, 18))):
     h = high(e); checks.append((f"{e}が特に高い試料の数と、{name}から50km以内の数", (len(h), sum(km(p, c) <= 50 for p in h)), want))
 checks.append(("50km以内の全試料（4613027、東京駅）", (sum(km(p, yokoze) <= 50 for p in every), sum(km(p, tokyo) <= 50 for p in every)), (325, 479)))
-pos = {r["No"]: (float(r["Keido"]), float(r["Ido"])) for r in rows}
+pos = {r["No"]: lonlat(r) for r in rows}
 checks.append(("4613027と4613029の距離（km）、ニッケルの比", (round(km(pos["4613027"], pos["4613029"]), 1), round(ni["4613027"] / ni["4613029"], 1)), (1.0, 8.7)))
 near = lambda e, d: [float(r[e]) for r in rows if r["No"] not in six and km(pos[r["No"]], yokoze) <= d]
 checks.append(("近所と比べたニッケルの倍率（10、15、20、30 km以内）", [round(med / st.median(near("Ni", d)), 1) for d in (10, 15, 20, 30)], [2.3, 1.3, 1.4, 1.8]))

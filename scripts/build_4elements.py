@@ -5,6 +5,7 @@ data/raw/kanto.csv と、流域6試料の一覧（geochem-basin）から計算�
 """
 import csv, json, subprocess, statistics as st
 from pathlib import Path
+from coords import lonlat
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data/processed"
@@ -15,7 +16,7 @@ ELEMENTS = [("Ni", "mg_kg"), ("Cr", "mg_kg"), ("Mg", "pct"), ("Zn", "mg_kg")]  #
 
 table = []
 for r in (r for r in rows if r["No"] in six):
-    p = {"sample_no": r["No"], "longitude": float(r["Keido"]), "latitude": float(r["Ido"])}
+    p = {"sample_no": r["No"], "longitude": lonlat(r)[0], "latitude": lonlat(r)[1]}
     for e, unit in ELEMENTS:
         values = [float(x[e]) for x in rows]
         v, m = float(r[e]), st.median(values)
