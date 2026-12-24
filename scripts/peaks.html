@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><title>山頂の座標を標高データから求める</title><body style="font:13px sans-serif"><h1 style="font-size:18px">山頂の座標を標高データから求める</h1><p>古い地質図の位置を合わせるために使います。出典：国土地理院「標高タイル」を加工して作成。</p><pre id="o">計算中…</pre><script type="module">
+const Z=14,X0=14522,Y0=6432,NX=5,NY=5;
+const S=256,n2=2**Z,W=NX*S,H=NY*S,N=W*H,o=document.getElementById('o'),log=[];const say=t=>{log.push(t);o.textContent=log.join('\n');};
+const px=(lon,lat)=>[Math.floor(((lon+180)/360*n2-X0)*S),Math.floor(((1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)/2*n2-Y0)*S)],ll=(x,y)=>[(X0+(x+.5)/S)/n2*360-180,Math.atan(Math.sinh(Math.PI*(1-2*(Y0+(y+.5)/S)/n2)))*180/Math.PI],cell=40075016.7*Math.cos(35.98*Math.PI/180)/n2/S;
+async function img(u,sx=0,sy=0,sw=S){for(let t=0;t<3;t++){try{const r=await fetch(u);if(r.status===404)return null;if(!r.ok)throw Error(r.status);const c=new OffscreenCanvas(S,S),x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingEnabled=false;x.drawImage(await createImageBitmap(await r.blob(),{colorSpaceConversion:'none',premultiplyAlpha:'none'}),sx,sy,sw,sw,0,0,S,S);return x.getImageData(0,0,S,S).data;}catch(e){if(t===2)throw Error(u+' '+e.message);await new Promise(q=>setTimeout(q,800));}}}
+async function pool(L,k,fn){let i=0;await Promise.all(Array.from({length:k},async()=>{while(i<L.length)await fn(L[i++]);}));}
+const el=(a,k)=>{const v=a[k]*65536+a[k+1]*256+a[k+2];return v===8388608?NaN:(v>8388608?v-16777216:v)*.01;};
+
+try{const h=new Float32Array(N);await pool([...Array(NX*NY).keys()],8,async i=>{const tx=i%NX,ty=i/NX|0,a=await img(`https://cyberjapandata.gsi.go.jp/xyz/dem_png/${Z}/${X0+tx}/${Y0+ty}.png`);for(let y=0;y<S;y++)for(let x=0;x<S;x++)h[(ty*S+y)*W+tx*S+x]=el(a,(y*S+x)*4)||0;});
+o.textContent='';const r=Math.round(150/cell);for(let y=r;y<H-r;y++)for(let x=r;x<W-r;x++){const v=h[y*W+x];if(v<440)continue;let ok=1;for(let b=-r;b<=r&&ok;b++)for(let a=-r;a<=r;a++)if(h[(y+b)*W+x+a]>v||(h[(y+b)*W+x+a]===v&&(b<0||(b===0&&a<0)))){ok=0;break;}if(ok){const p=ll(x,y);say(`${v.toFixed(1)}m ${p[0].toFixed(5)},${p[1].toFixed(5)}`);}}say('完了');}catch(e){say('エラー '+e.message);}
+</script>
